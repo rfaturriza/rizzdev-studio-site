@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { STUDIO } from '../data/studio';
+---
+
+<BaseLayout
+	title="Terms of Service — RizzDev Studio"
+	description="Terms of Service governing websites, software subscriptions, NEXV Cloud Relay, web SaaS, and mobile applications operated by RizzDev Studio (Rizky Faturriza)."
+	canonicalPath="/terms"
+>
+	<section class="page-hero">
+		<div class="container prose-shell">
+			<span class="pill">Legal &middot; Updated {STUDIO.effectiveDate}</span>
+			<h1 style="margin-top: 14px;">Terms of Service</h1>
+			<p class="lead">
+				Applies to {STUDIO.name}, operated by {STUDIO.operator} in{' '}
+				{STUDIO.location}.
+			</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container prose-shell">
+			<article class="card prose-card">
+				<h2>1. Agreement &amp; Operator</h2>
+				<p>
+					By accessing or purchasing a subscription or software product from{' '}
+					<strong>{STUDIO.name}</strong> (operated by{' '}
+					<strong>{STUDIO.operator}</strong>, {STUDIO.location}, domain{' '}
+					<code>rfaturriza.my.id</code>), including NEXV Cloud Relay (
+					<code>relay.rfaturriza.my.id</code>), Asesmetra, Kualivo, and our
+					published mobile applications and games, you agree to these Terms of
+					Service.
+				</p>
+
+				<h2>2. Open-Source Software vs. Hosted Subscriptions</h2>
+				<ul>
+					<li>
+						<strong>NEXV CLI Open-Source Client:</strong> The NEXV CLI binary and
+						source code are licensed under dual <code>MIT OR Apache-2.0</code>{' '}
+						terms as specified in the official GitHub repository. Local offline
+						execution requires no account or subscription.
+					</li>
+					<li>
+						<strong>Hosted Cloud Relay &amp; Web SaaS Plans:</strong> Optional
+						paid tiers (such as NEXV Cloud Relay Pro at $9/month and Team at
+						$29/month, or paid workspaces on Asesmetra and Kualivo) provide hosted
+						capacity, quotas, and service availability under the plan you select.
+					</li>
+					<li>
+						<strong>Mobile Applications:</strong> Mobile apps and games downloaded
+						from Apple App Store or Google Play are additionally subject to the
+						applicable app store’s standard end-user terms.
+					</li>
+				</ul>
+
+				<h2>3. Billing, Renewals &amp; Cancellation</h2>
+				<p>
+					Paid web SaaS and cloud relay subscriptions are billed in advance on a
+					monthly or annual recurring basis via our authorized online payment
+					processor. Payments settle directly for software access provided by{' '}
+					{STUDIO.name}; we do not hold client funds in escrow or act as a money
+					transmitter.
+				</p>
+				<p>
+					You may cancel recurring renewals at any time before your next billing
+					date from your billing portal link or by emailing{' '}
+					<a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>. Cancellation stops
+					future charges while retaining access until the end of the paid billing
+					period. Refunds are governed by our{' '}
+					<a href="/refund">Refund Policy (14 days)</a>.
+				</p>
+
+				<h2>4. Zero-Knowledge Service Responsibility (NEXV Relay)</h2>
+				<p>
+					NEXV Cloud Relay is engineered as a zero-knowledge encrypted relay. You
+					remain solely responsible for safeguarding your local device keys, OS
+					keyring credentials, and Argon2id Recovery Kits. Because{' '}
+					{STUDIO.name} never receives your plaintext secrets or decryption keys,
+					lost cryptographic keys cannot be recovered by our support team.
+				</p>
+
+				<h2>5. Acceptable Use</h2>
+				<p>
+					You agree not to abuse, probe, overload, or bypass rate limits and Edge
+					WAF controls across our APIs and hosted relays, use our software for
+					unlawful distribution of malware or unauthorized intrusion, or attempt to
+					disrupt service availability for other customers.
+				</p>
+
+				<h2>6. Disclaimers &amp; Limitation of Liability</h2>
+				<p>
+					To the maximum extent permitted by applicable law, software and hosted
+					services are provided on an &ldquo;as is&rdquo; and &ldquo;as
+					available&rdquo; basis. In no event shall {STUDIO.name} or{' '}
+					{STUDIO.operator} be liable for indirect, incidental, special, or
+					consequential damages, or total cumulative liability exceeding the fees
+					paid by you to {STUDIO.name} in the twelve (12) months preceding the
+					claim.
+				</p>
+
+				<h2>7. Governing Law &amp; Contact</h2>
+				<p>
+					These Terms are governed by the laws of the Republic of Indonesia,
+					without prejudice to mandatory consumer protection rights in your
+					jurisdiction. Questions regarding these Terms can be directed to{' '}
+					<a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a> or via our{' '}
+					<a href="/contact">Contact Page</a>.
+				</p>
+			</article>
+		</div>
+	</section>
+</BaseLayout>

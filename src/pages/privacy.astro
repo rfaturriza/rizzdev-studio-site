@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { STUDIO } from '../data/studio';
+---
+
+<BaseLayout
+	title="Privacy Policy — RizzDev Studio"
+	description="How RizzDev Studio handles minimal telemetry, zero-knowledge relay identifiers, web SaaS accounts, mobile app advertising (AdMob), and payment privacy."
+	canonicalPath="/privacy"
+>
+	<section class="page-hero">
+		<div class="container prose-shell">
+			<span class="pill">Privacy &middot; Effective {STUDIO.effectiveDate}</span>
+			<h1 style="margin-top: 14px;">Privacy Policy</h1>
+			<p class="lead">
+				Applies to {STUDIO.name} ({STUDIO.operator}, {STUDIO.location}) and its
+				software products, websites, and mobile applications.
+			</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container prose-shell">
+			<article class="card prose-card">
+				<h2>1. Philosophy: Minimal Data by Design</h2>
+				<p>
+					<strong>{STUDIO.name}</strong> builds privacy-first software. We only
+					collect information necessary to operate the specific product you use,
+					deliver purchased upgrades, prevent abuse, and respond to support
+					requests. We never sell personal data.
+				</p>
+
+				<h2>2. Zero-Knowledge Data Handling in NEXV CLI &amp; Relay</h2>
+				<ul>
+					<li>
+						<strong>Local CLI:</strong> Running <code>nexv</code> locally keeps
+						encrypted vaults strictly on your machine and OS keyring with zero
+						analytics telemetry.
+					</li>
+					<li>
+						<strong>Hosted Relay (<code>relay.rfaturriza.my.id</code>):</strong>{' '}
+						Stores only client-encrypted ciphertexts, Post-Quantum wrapped DEKs,
+						device public keys, and signed commits scoped by{' '}
+						<code>(project_id, env)</code>.
+					</li>
+					<li>
+						<strong>D1 Entitlement Table:</strong> Quota records for Pro and
+						Team plans store only your opaque 64-character hex{' '}
+						<code>project_id</code>, tier/status, and payment processor reference
+						IDs — zero email addresses, plaintext secrets, or variable names.
+					</li>
+				</ul>
+
+				<h2>3. Web SaaS Products (Asesmetra &amp; Kualivo)</h2>
+				<p>
+					When creating an account or tenant workspace on Asesmetra or Kualivo,
+					we store the account profile, workspace configuration, and user content
+					you submit strictly to operate those applications for your organization.
+				</p>
+
+				<h2>4. Mobile Apps, Games &amp; Advertising</h2>
+				<p>
+					Our Android and iOS utility apps and puzzle games operate primarily
+					offline. Where an app displays optional advertisements or offers
+					in-app purchases, Google AdMob (Publisher ID{' '}
+					<code>pub-2622910246074431</code>), Google Play Billing, or Apple
+					StoreKit may process device/advertising identifiers according to your OS
+					consent settings (App Tracking Transparency / Google Play Data Safety).
+				</p>
+
+				<h2>5. Payments &amp; Infrastructure Processors</h2>
+				<p>
+					Online card payments and billing portals are handled by third-party
+					compliant payment processors (such as Stripe, Polar, Paddle, Apple App
+					Store, or Google Play). Your full payment card number never touches or
+					passes through RizzDev Studio servers. Edge traffic to{' '}
+					<code>rfaturriza.my.id</code> and <code>relay.rfaturriza.my.id</code> is
+					routed through Cloudflare for DDoS mitigation, rate limiting, and TLS.
+				</p>
+
+				<h2>6. Your Rights &amp; Data Deletion Requests</h2>
+				<p>
+					You may request access to, correction of, or deletion of personal
+					contact/billing records associated with your account at any time by
+					emailing <a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>. We
+					respond within 1–2 business days.
+				</p>
+			</article>
+		</div>
+	</section>
+</BaseLayout>

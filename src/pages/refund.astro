@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { STUDIO } from '../data/studio';
+---
+
+<BaseLayout
+	title="Refund & Cancellation Policy — RizzDev Studio"
+	description="14-day refund window for direct web SaaS & NEXV Cloud Relay subscriptions, subscription cancellation rules, and App Store / Google Play IAP refund steps."
+	canonicalPath="/refund"
+>
+	<section class="page-hero">
+		<div class="container prose-shell">
+			<span class="pill pill-accent">14-Day Web Refund Guarantee</span>
+			<h1 style="margin-top: 14px;">Refund &amp; Cancellation Policy</h1>
+			<p class="lead">
+				Clear, transparent refund rules for {STUDIO.name} direct web
+				subscriptions and mobile store purchases. Updated {STUDIO.effectiveDate}.
+			</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container prose-shell">
+			<article class="card prose-card">
+				<h2>1. Direct Web SaaS &amp; NEXV Cloud Relay Subscriptions (14-Day Window)</h2>
+				<p>
+					For paid web subscriptions purchased directly through{' '}
+					<strong>{STUDIO.name}</strong> (including <strong>NEXV Cloud Relay</strong>{' '}
+					Pro and Team plans, <strong>Asesmetra</strong>, and{' '}
+					<strong>Kualivo</strong>):
+				</p>
+				<ul>
+					<li>
+						<strong>14-Day Full Refund:</strong> If you are not satisfied with a
+						new subscription purchase, you may request a full refund within{' '}
+						<strong>14 calendar days</strong> of the initial transaction date — no
+						complicated hoops required.
+					</li>
+					<li>
+						<strong>Duplicate or Erroneous Charges:</strong> Verified accidental
+						duplicate charges or billing errors are refunded promptly regardless
+						of window.
+					</li>
+					<li>
+						<strong>How to Request:</strong> Email{' '}
+						<a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a> from your
+						purchasing email with your receipt number, invoice ID, or{' '}
+						<code>project_id</code>. Approved refunds are submitted back to your
+						original payment method within 3–5 business days (bank settlement
+						times vary).
+					</li>
+				</ul>
+
+				<h2>2. Subscription Cancellations</h2>
+				<p>
+					You may cancel your monthly or annual subscription at any time before
+					your renewal date to prevent future billing. Once canceled, your plan
+					quotas remain active through the remainder of the current paid period,
+					after which accounts safely downgrade to the Free Tier (never deleting
+					your local CLI vault or breaking client decryption).
+				</p>
+
+				<h2>3. Mobile App Store &amp; Google Play Purchases</h2>
+				<p>
+					In-app purchases and subscriptions made inside our iOS and Android apps
+					(such as Remove Ads or mobile Pro upgrades) are billed and settled
+					directly by Apple or Google, not RizzDev Studio:
+				</p>
+				<ul>
+					<li>
+						<strong>Apple App Store (iOS):</strong> Request a refund directly at{' '}
+						<a
+							href="https://reportaproblem.apple.com/"
+							target="_blank"
+							rel="noopener noreferrer">reportaproblem.apple.com</a
+						>.
+					</li>
+					<li>
+						<strong>Google Play Store (Android):</strong> Request a refund via
+						Google Play Order History or Help Center, or email{' '}
+						<a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a> with your GPA
+						transaction ID for assistance.
+					</li>
+				</ul>
+
+				<h2>4. Contact Billing Support</h2>
+				<p>
+					Reach us directly at{' '}
+					<a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a> or visit our{' '}
+					<a href="/contact">Contact Page</a>.
+				</p>
+			</article>
+		</div>
+	</section>
+</BaseLayout>

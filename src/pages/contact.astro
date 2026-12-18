@@ -1,0 +1,150 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { STUDIO } from '../data/studio';
+---
+
+<BaseLayout
+	title="Contact & Business Details — RizzDev Studio"
+	description="Contact RizzDev Studio (operated by Rizky Faturriza, Indonesia) for customer support, NEXV Pro/Team activation, billing, refunds, and security inquiries."
+	canonicalPath="/contact"
+>
+	<section class="page-hero">
+		<div class="container">
+			<span class="pill">Customer Support &amp; Business Information</span>
+			<h1 style="margin-top: 14px;">Contact {STUDIO.name}</h1>
+			<p class="lead" style="max-width: 720px;">
+				Direct communication with {STUDIO.operator} for technical support,
+				subscription billing, 14-day refund requests, and partnership inquiries.
+			</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="grid-2">
+				<article class="card reveal">
+					<span class="section-kicker">Direct Support &amp; Billing</span>
+					<h2>Email &amp; Response SLA</h2>
+					<p>
+						All product support, refund requests, invoice questions, and NEXV
+						Cloud Relay Pro/Team plan onboarding go directly to:
+					</p>
+					<p style="font-size: 1.15rem; font-weight: 800; margin-bottom: 18px;">
+						<a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>
+					</p>
+					<ul class="check-list" style="margin-bottom: 20px;">
+						<li>
+							<svg
+								class="check-icon"
+								width="15"
+								height="15"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<polyline points="20 6 9 17 4 12"></polyline>
+							</svg>
+							<span>Typical response window: 1–2 business days (WIB / UTC+7)</span>
+						</li>
+						<li>
+							<svg
+								class="check-icon"
+								width="15"
+								height="15"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<polyline points="20 6 9 17 4 12"></polyline>
+							</svg>
+							<span>Refund requests processed within 14 calendar days</span>
+						</li>
+						<li>
+							<svg
+								class="check-icon"
+								width="15"
+								height="15"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"
+							>
+								<polyline points="20 6 9 17 4 12"></polyline>
+							</svg>
+							<span>Responsible security disclosures prioritized immediately</span>
+						</li>
+					</ul>
+					<a class="btn btn-primary btn-sm" href={`mailto:${STUDIO.email}`}
+						>Send Email to {STUDIO.email}</a
+					>
+				</article>
+
+				<article class="card reveal">
+					<span class="section-kicker">Verified Merchant Details</span>
+					<h2>Studio Profile</h2>
+					<div class="table-wrap" style="margin-bottom: 18px;">
+						<table>
+							<tbody>
+								<tr>
+									<th>Studio / Trade Name</th>
+									<td>{STUDIO.name}</td>
+								</tr>
+								<tr>
+									<th>Founder &amp; Operator</th>
+									<td>{STUDIO.operator} (Sole Proprietor / Indie Studio)</td>
+								</tr>
+								<tr>
+									<th>Country</th>
+									<td>Indonesia</td>
+								</tr>
+								<tr>
+									<th>Primary Domain</th>
+									<td><code>rfaturriza.my.id</code></td>
+								</tr>
+								<tr>
+									<th>Hosted NEXV Relay</th>
+									<td><code>relay.rfaturriza.my.id</code></td>
+								</tr>
+								<tr>
+									<th>Official Email</th>
+									<td><code>{STUDIO.email}</code></td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+					<div class="card-actions" style="border-top: 0; padding-top: 0;">
+						<a
+							class="btn btn-secondary btn-sm"
+							href={STUDIO.githubUrl}
+							target="_blank"
+							rel="noopener noreferrer">GitHub</a
+						>
+						<a
+							class="btn btn-secondary btn-sm"
+							href={STUDIO.playStoreDevUrl}
+							target="_blank"
+							rel="noopener noreferrer">Google Play</a
+						>
+						<a
+							class="btn btn-secondary btn-sm"
+							href={STUDIO.appStoreDevUrl}
+							target="_blank"
+							rel="noopener noreferrer">App Store</a
+						>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

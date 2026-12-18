@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { STUDIO } from '../data/studio';
+---
+
+<BaseLayout
+	title="Product Pricing Directory — RizzDev Studio"
+	description="Separated pricing pages for each RizzDev Studio software product: NEXV Cloud Relay, Asesmetra, Kualivo, and mobile app in-app purchases."
+	canonicalPath="/pricing"
+>
+	<section class="page-hero">
+		<div class="container">
+			<span class="pill">Separated Per-Product Pricing</span>
+			<h1 style="margin-top: 14px;">RizzDev Studio Pricing Directory</h1>
+			<p class="lead" style="max-width: 740px;">
+				Because {STUDIO.name} operates multiple distinct software products across
+				developer tools, web SaaS, and mobile apps, each product maintains its own
+				dedicated pricing tiers and feature limits on its own product page.
+			</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="grid-2">
+				<article class="card card-interactive product-card reveal">
+					<div>
+						<span class="pill pill-accent" style="margin-bottom: 10px;"
+							>Developer Tool &amp; Relay</span
+						>
+						<h2>NEXV CLI &amp; Zero-Knowledge Cloud Relay</h2>
+						<p>
+							Local offline execution is always <strong>$0</strong>. Hosted cloud
+							relay plans scale per <code>project_id</code> history and storage
+							capacity:
+						</p>
+						<ul class="check-list">
+							<li>
+								<svg
+									class="check-icon"
+									width="15"
+									height="15"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<polyline points="20 6 9 17 4 12"></polyline>
+								</svg>
+								<span>Local Offline &amp; Hosted Free Tier: $0</span>
+							</li>
+							<li>
+								<svg
+									class="check-icon"
+									width="15"
+									height="15"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<polyline points="20 6 9 17 4 12"></polyline>
+								</svg>
+								<span>Hosted Pro: $9 / month ($90 / year)</span>
+							</li>
+							<li>
+								<svg
+									class="check-icon"
+									width="15"
+									height="15"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<polyline points="20 6 9 17 4 12"></polyline>
+								</svg>
+								<span>Hosted Team: $29 / month ($290 / year)</span>
+							</li>
+						</ul>
+					</div>
+					<div class="card-actions">
+						<a class="btn btn-primary btn-sm" href="/nexv#pricing"
+							>Open NEXV Pricing Page</a
+						>
+					</div>
+				</article>
+
+				<article class="card card-interactive product-card reveal">
+					<div>
+						<span class="pill" style="margin-bottom: 10px;">Web SaaS · EdTech</span>
+						<h2>Asesmetra</h2>
+						<p>
+							Multi-tenant Computer-Assisted Testing (CBT) &amp; online assessment
+							SaaS with Free, Starter, Pro, Team, and Enterprise plans tailored to
+							schools, universities, and tryout organizers.
+						</p>
+					</div>
+					<div class="card-actions">
+						<a
+							class="btn btn-secondary btn-sm"
+							href="https://asesmetra.vercel.app/#pricing"
+							target="_blank"
+							rel="noopener noreferrer">Open Asesmetra Pricing &rarr;</a
+						>
+					</div>
+				</article>
+
+				<article class="card card-interactive product-card reveal">
+					<div>
+						<span class="pill" style="margin-bottom: 10px;"
+							>Web SaaS · Digital Menu &amp; Ordering</span
+						>
+						<h2>Kualivo</h2>
+						<p>
+							QR digital menu and dine-in / take-away ordering SaaS with dedicated
+							Free, Starter, Pro, Business, and Enterprise outlet tiers.
+						</p>
+					</div>
+					<div class="card-actions">
+						<a
+							class="btn btn-secondary btn-sm"
+							href="https://kualivo.vercel.app/#pricing"
+							target="_blank"
+							rel="noopener noreferrer">Open Kualivo Pricing &rarr;</a
+						>
+					</div>
+				</article>
+
+				<article class="card card-interactive product-card reveal">
+					<div>
+						<span class="pill pill-neutral" style="margin-bottom: 10px;"
+							>Mobile Apps &amp; Games</span
+						>
+						<h2>Google Play &amp; Apple App Store Titles</h2>
+						<p>
+							All 10 utility apps and puzzle games are free to download, with
+							optional in-app purchases (e.g., Remove Ads $3.99 one-time or Pro
+							$1.99/mo) displayed natively inside Apple App Store and Google Play
+							before checkout.
+						</p>
+					</div>
+					<div class="card-actions">
+						<a
+							class="btn btn-secondary btn-sm"
+							href={STUDIO.playStoreDevUrl}
+							target="_blank"
+							rel="noopener noreferrer">Google Play Store</a
+						>
+						<a
+							class="btn btn-secondary btn-sm"
+							href={STUDIO.appStoreDevUrl}
+							target="_blank"
+							rel="noopener noreferrer">Apple App Store</a
+						>
+					</div>
+				</article>
+			</div>
+
+			<article class="card reveal" style="margin-top: 28px;">
+				<h3>Billing Model &amp; Refund Guarantee</h3>
+				<p style="margin-bottom: 8px;">
+					All direct web subscriptions sold through {STUDIO.name} grant software
+					access to our own developer tools and SaaS platforms. Payments settle
+					directly to us — we never escrow user balances, transmit funds to
+					third parties, or process unrelated marketplace payouts.
+				</p>
+				<p style="margin: 0;">
+					Need an invoice, Pro/Team provisioning help, or a 14-day refund? Review
+					our <a href="/refund">Refund Policy</a>,{' '}
+					<a href="/terms">Terms of Service</a>, or contact{' '}
+					<a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>.
+				</p>
+			</article>
+		</div>
+	</section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+{
+  "name": "rizzdev-studio-site",
+  "version": "1.0.0",
+  "description": "RizzDev Studio — Indie Software Studio & Portfolio of Rizky Faturriza",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && cf deploy ./dist"
+  },
+  "author": "Rizky Faturriza <me@rfaturriza.my.id>",
+  "license": "MIT",
+  "devDependencies": {
+    "astro": "^7.5.2",
+    "cf": "^1.2.0",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title="Page Not Found (404) — RizzDev Studio"
+	description="The requested page on RizzDev Studio could not be found."
+	canonicalPath="/404"
+>
+	<section class="section">
+		<div class="container" style="max-width: 680px;">
+			<article class="card">
+				<span class="pill">404 &middot; Not Found</span>
+				<h1 style="margin-top: 14px;">This page doesn’t exist.</h1>
+				<p>
+					You may have followed an outdated link. Head back to the RizzDev Studio
+					homepage, inspect NEXV CLI &amp; pricing, or reach out directly.
+				</p>
+				<div class="hero-cta-row" style="margin-bottom: 0;">
+					<a class="btn btn-primary" href="/">Studio Home</a>
+					<a class="btn btn-secondary" href="/nexv">NEXV CLI &amp; Pricing</a>
+					<a class="btn btn-ghost" href="/contact">Contact</a>
+				</div>
+			</article>
+		</div>
+	</section>
+</BaseLayout>
