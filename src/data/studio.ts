@@ -41,6 +41,10 @@ export interface StudioProduct {
 	kindLabel: string;
 	tagline: string;
 	description: string;
+	screenshot: string;
+	screenshotAlt: string;
+	screenshotWidth: number;
+	screenshotHeight: number;
 	primaryUrl: string;
 	primaryLabel: string;
 	secondaryUrl?: string;
@@ -60,6 +64,10 @@ export const FLAGSHIP_PRODUCTS: StudioProduct[] = [
 		tagline: 'Zero-knowledge secret manager, Post-Quantum sync & AI-agent firewall',
 		description:
 			'Single Rust binary that seals secrets locally with X25519 + ML-KEM-768 and Ed25519 + ML-DSA-65, guards subprocesses and MCP servers against leaks, and syncs via an optional zero-knowledge Cloudflare relay.',
+		screenshot: '/images/products/nexv-cli.webp',
+		screenshotAlt: 'NEXV CLI v1.2.0 dark terminal and Post-Quantum runtime dashboard screenshot',
+		screenshotWidth: 1280,
+		screenshotHeight: 800,
 		primaryUrl: '/nexv',
 		primaryLabel: 'Product & Pricing',
 		secondaryUrl: 'https://rfaturriza.github.io/nexv-cli/',
@@ -81,6 +89,10 @@ export const FLAGSHIP_PRODUCTS: StudioProduct[] = [
 		tagline: 'Computer-Assisted Testing, Built for Scale',
 		description:
 			'Multi-tenant assessment infrastructure built for schools, universities, tryout providers, and independent learners with live exam delivery, question banks, and real-time scoring.',
+		screenshot: '/images/products/asesmetra.webp',
+		screenshotAlt: 'Asesmetra Computer-Assisted Testing multi-tenant SaaS homepage screenshot',
+		screenshotWidth: 1280,
+		screenshotHeight: 800,
 		primaryUrl: 'https://asesmetra.vercel.app/',
 		primaryLabel: 'Visit Asesmetra',
 		secondaryUrl: 'https://asesmetra.vercel.app/#pricing',
@@ -102,6 +114,10 @@ export const FLAGSHIP_PRODUCTS: StudioProduct[] = [
 		tagline: 'Digital Menu & QR Ordering Platform',
 		description:
 			'Create QR-based digital menus with integrated dine-in and take-away ordering, accepting payments via QRIS, e-wallets, and cards without requiring guests to install an app.',
+		screenshot: '/images/products/kualivo.webp',
+		screenshotAlt: 'Kualivo digital QR menu and restaurant ordering SaaS screenshot',
+		screenshotWidth: 1280,
+		screenshotHeight: 800,
 		primaryUrl: 'https://kualivo.vercel.app/',
 		primaryLabel: 'Visit Kualivo',
 		secondaryUrl: 'https://kualivo.vercel.app/#pricing',
@@ -123,13 +139,15 @@ export interface MobileAppItem {
 	kind: 'Game' | 'App';
 	bundleId: string;
 	tagline: string;
+	featureImage: string;
+	iconImage: string;
 	webUrl: string;
 	appStoreUrl: string;
 	playStoreUrl: string;
 	playListingLive: boolean;
 }
 
-export const MOBILE_APPS: MobileAppItem[] = [
+const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 	{
 		slug: 'blockpulse',
 		name: 'BlockPulse',
@@ -251,6 +269,12 @@ export const MOBILE_APPS: MobileAppItem[] = [
 		playListingLive: false,
 	},
 ];
+
+export const MOBILE_APPS: MobileAppItem[] = RAW_MOBILE_APPS.map((item) => ({
+	...item,
+	featureImage: `/images/apps/${item.slug}-feature.webp`,
+	iconImage: `/images/apps/${item.slug}-icon.webp`,
+}));
 
 export interface NexvTier {
 	id: 'offline' | 'free' | 'pro' | 'team';

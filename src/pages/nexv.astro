@@ -9,35 +9,68 @@ import { NEXV_TIERS, STUDIO } from '../data/studio';
 	canonicalPath="/nexv"
 >
 	<section class="page-hero">
-		<div class="container">
-			<span class="pill pill-accent">
-				<span class="dot-live" aria-hidden="true"></span>
-				NEXV CLI v1.2.0 &middot; Relay Live on relay.rfaturriza.my.id
-			</span>
-			<h1 style="margin-top: 14px;">
-				NEXV CLI &amp; Zero-Knowledge Cloud Relay
-			</h1>
-			<p class="lead" style="max-width: 780px;">
-				Zero-plaintext secret management, Post-Quantum hybrid cryptography (
-				<code>X25519 + ML-KEM-768</code> &amp; <code>Ed25519 + ML-DSA-65</code>),
-				and AI-agent leak protection. 100% free and offline by default — or
-				opt into our Cloudflare Workers + Durable Objects relay for encrypted
-				team synchronization and CI/CD OIDC Policy Gate delivery.
-			</p>
-			<div class="hero-cta-row">
-				<a class="btn btn-primary" href="#pricing">See Relay Plans</a>
-				<a
-					class="btn btn-secondary"
-					href={STUDIO.nexvDocsUrl}
-					target="_blank"
-					rel="noopener noreferrer">Full Interactive Site &amp; Docs</a
+		<div class="container hero-grid">
+			<div>
+				<span class="pill pill-accent">
+					<span class="dot-live" aria-hidden="true"></span>
+					NEXV CLI v1.2.0 &middot; Relay Live on relay.rfaturriza.my.id
+				</span>
+				<h1 style="margin-top: 14px;">
+					NEXV CLI &amp; Zero-Knowledge Cloud Relay
+				</h1>
+				<p class="lead">
+					Zero-plaintext secret management, Post-Quantum hybrid cryptography (
+					<code>X25519 + ML-KEM-768</code> &amp; <code>Ed25519 + ML-DSA-65</code>),
+					and AI-agent leak protection. 100% free and offline by default — or
+					opt into our Cloudflare Workers + Durable Objects relay for encrypted
+					team synchronization and CI/CD OIDC Policy Gate delivery.
+				</p>
+				<div class="hero-cta-row">
+					<a class="btn btn-primary" href="#pricing">See Relay Plans</a>
+					<a
+						class="btn btn-secondary"
+						href={STUDIO.nexvDocsUrl}
+						target="_blank"
+						rel="noopener noreferrer">Full Interactive Site &amp; Docs</a
+					>
+					<a
+						class="btn btn-ghost"
+						href={`${STUDIO.nexvRelayUrl}/healthz`}
+						target="_blank"
+						rel="noopener noreferrer">Live Relay /healthz &rarr;</a
+					>
+				</div>
+			</div>
+
+			<div class="media-frame reveal">
+				<div class="media-chrome">
+					<span class="chrome-dots" aria-hidden="true">
+						<span></span><span></span><span></span>
+					</span>
+					<span>rfaturriza.github.io/nexv-cli</span>
+				</div>
+				<button
+					class="media-trigger media-trigger--16x10"
+					type="button"
+					aria-label="Enlarge NEXV CLI showcase screenshot"
+					data-lightbox-src="/images/products/nexv-cli.webp"
+					data-lightbox-alt="NEXV CLI v1.2.0 dark terminal and Post-Quantum runtime dashboard screenshot"
+					data-lightbox-title="NEXV CLI v1.2.0"
+					data-lightbox-kind="Developer Tool & Cloud Relay"
+					data-lightbox-href="https://rfaturriza.github.io/nexv-cli/"
+					data-lightbox-external="true"
 				>
-				<a
-					class="btn btn-ghost"
-					href={`${STUDIO.nexvRelayUrl}/healthz`}
-					target="_blank"
-					rel="noopener noreferrer">Live Relay /healthz &rarr;</a
-				>
+					<img
+						src="/images/products/nexv-cli.webp"
+						alt="NEXV CLI v1.2.0 dark terminal and Post-Quantum runtime dashboard screenshot"
+						width="1280"
+						height="800"
+						loading="eager"
+						fetchpriority="high"
+						decoding="async"
+					/>
+					<span class="media-zoom-hint">Click to zoom</span>
+				</button>
 			</div>
 		</div>
 	</section>
@@ -250,7 +283,7 @@ import { NEXV_TIERS, STUDIO } from '../data/studio';
 					<span class="section-kicker">Install &amp; Sync</span>
 					<h2>Up and running in 30 seconds</h2>
 					<p>
-						Install via Homebrew, Cargo, Scoop, WinGet, or `.deb`/`.rpm`
+						Install via Homebrew, Cargo, Scoop, WinGet, or <code>.deb</code>/<code>.rpm</code>
 						releases. Enable opt-in cloud sync per project whenever your team is
 						ready, or keep secrets 100% local.
 					</p>

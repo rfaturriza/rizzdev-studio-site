@@ -115,30 +115,117 @@ import { FLAGSHIP_PRODUCTS, MOBILE_APPS, STUDIO } from '../data/studio';
 				</div>
 			</div>
 
-			<div class="proof-grid">
-				<div class="stat-card reveal">
-					<span class="stat-value">13+</span>
-					<span class="stat-label"
-						>Shipped software products across CLI, web SaaS, iOS &amp; Android</span
+			<div class="hero-showcase reveal">
+				<div class="media-frame">
+					<div class="media-chrome">
+						<span class="chrome-dots" aria-hidden="true">
+							<span></span><span></span><span></span>
+						</span>
+						<span>rfaturriza.github.io/nexv-cli</span>
+					</div>
+					<button
+						class="media-trigger media-trigger--16x10"
+						type="button"
+						aria-label="Enlarge NEXV CLI screenshot"
+						data-lightbox-src="/images/products/nexv-cli.webp"
+						data-lightbox-alt="NEXV CLI v1.2.0 dark terminal and Post-Quantum runtime dashboard screenshot"
+						data-lightbox-title="NEXV CLI v1.2.0"
+						data-lightbox-kind="Developer Tool & Cloud Relay"
+						data-lightbox-href="/nexv"
+						data-lightbox-external="false"
 					>
+						<img
+							src="/images/products/nexv-cli.webp"
+							alt="NEXV CLI v1.2.0 dark terminal and Post-Quantum runtime dashboard screenshot"
+							width="1280"
+							height="800"
+							loading="eager"
+							fetchpriority="high"
+							decoding="async"
+						/>
+						<span class="media-zoom-hint">Click to zoom</span>
+					</button>
 				</div>
-				<div class="stat-card reveal">
-					<span class="stat-value">v1.2.0 PQ</span>
-					<span class="stat-label"
-						>NEXV CLI with X25519 + ML-KEM-768 hybrid cryptography</span
-					>
+
+				<div class="hero-subgrid">
+					<div class="media-frame">
+						<div class="media-chrome">
+							<span class="chrome-dots" aria-hidden="true">
+								<span></span><span></span><span></span>
+							</span>
+							<span>asesmetra.vercel.app</span>
+						</div>
+						<button
+							class="media-trigger media-trigger--16x10"
+							type="button"
+							aria-label="Enlarge Asesmetra screenshot"
+							data-lightbox-src="/images/products/asesmetra.webp"
+							data-lightbox-alt="Asesmetra Computer-Assisted Testing multi-tenant SaaS homepage screenshot"
+							data-lightbox-title="Asesmetra"
+							data-lightbox-kind="Web SaaS · EdTech"
+							data-lightbox-href="https://asesmetra.vercel.app/"
+							data-lightbox-external="true"
+						>
+							<img
+								src="/images/products/asesmetra.webp"
+								alt="Asesmetra Computer-Assisted Testing multi-tenant SaaS homepage screenshot"
+								width="1280"
+								height="800"
+								loading="eager"
+								decoding="async"
+							/>
+							<span class="media-zoom-hint">Zoom</span>
+						</button>
+					</div>
+
+					<div class="media-frame">
+						<div class="media-chrome">
+							<span class="chrome-dots" aria-hidden="true">
+								<span></span><span></span><span></span>
+							</span>
+							<span>kualivo.vercel.app</span>
+						</div>
+						<button
+							class="media-trigger media-trigger--16x10"
+							type="button"
+							aria-label="Enlarge Kualivo screenshot"
+							data-lightbox-src="/images/products/kualivo.webp"
+							data-lightbox-alt="Kualivo digital QR menu and restaurant ordering SaaS screenshot"
+							data-lightbox-title="Kualivo"
+							data-lightbox-kind="Web SaaS · Hospitality & POS"
+							data-lightbox-href="https://kualivo.vercel.app/"
+							data-lightbox-external="true"
+						>
+							<img
+								src="/images/products/kualivo.webp"
+								alt="Kualivo digital QR menu and restaurant ordering SaaS screenshot"
+								width="1280"
+								height="800"
+								loading="eager"
+								decoding="async"
+							/>
+							<span class="media-zoom-hint">Zoom</span>
+						</button>
+					</div>
 				</div>
-				<div class="stat-card reveal">
-					<span class="stat-value">2 Stores</span>
-					<span class="stat-label"
-						>Published developer accounts on Google Play &amp; Apple App Store</span
-					>
-				</div>
-				<div class="stat-card reveal">
-					<span class="stat-value">Zero-Knowledge</span>
-					<span class="stat-label"
-						>Cloudflare Workers + Durable Objects relay with Edge WAF</span
-					>
+
+				<div class="proof-strip">
+					<div class="stat-mini">
+						<span class="stat-value">13+</span>
+						<span class="stat-label">Shipped products</span>
+					</div>
+					<div class="stat-mini">
+						<span class="stat-value">v1.2.0</span>
+						<span class="stat-label">NEXV PQ runtime</span>
+					</div>
+					<div class="stat-mini">
+						<span class="stat-value">2 Stores</span>
+						<span class="stat-label">Play &amp; App Store</span>
+					</div>
+					<div class="stat-mini">
+						<span class="stat-value">Cloudflare</span>
+						<span class="stat-label">Edge WAF &amp; Relay</span>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -153,7 +240,7 @@ import { FLAGSHIP_PRODUCTS, MOBILE_APPS, STUDIO } from '../data/studio';
 						NEXV CLI v1.2.0 — Post-Quantum Secrets &amp; AI-Agent Firewall
 					</h2>
 					<p>
-						Run commands with zero `.env` plaintext sprawl on disk, wrap keys in
+						Run commands with zero <code>.env</code> plaintext sprawl on disk, wrap keys in
 						<code>X25519 + ML-KEM-768</code>, guard MCP and AI coding agent
 						subprocesses against secret exfiltration, and optionally synchronize
 						encrypted commits across laptops and CI/CD via{' '}
@@ -251,6 +338,29 @@ $ nexv doctor</code></pre>
 							data-category={item.category}
 						>
 							<div>
+								<div class="media-frame" style="margin-bottom: 16px;">
+									<button
+										class="media-trigger media-trigger--16x10"
+										type="button"
+										aria-label={`Enlarge ${item.name} screenshot`}
+										data-lightbox-src={item.screenshot}
+										data-lightbox-alt={item.screenshotAlt}
+										data-lightbox-title={item.name}
+										data-lightbox-kind={item.kindLabel}
+										data-lightbox-href={item.primaryUrl}
+										data-lightbox-external={item.externalPrimary ? 'true' : 'false'}
+									>
+										<img
+											src={item.screenshot}
+											alt={item.screenshotAlt}
+											width={item.screenshotWidth}
+											height={item.screenshotHeight}
+											loading="lazy"
+											decoding="async"
+										/>
+										<span class="media-zoom-hint">Enlarge</span>
+									</button>
+								</div>
 								<div class="card-head">
 									<div>
 										<span class="pill" style="margin-bottom: 10px;">
@@ -379,27 +489,61 @@ $ nexv doctor</code></pre>
 						MOBILE_APPS.map((app) => (
 							<article class="card card-interactive product-card reveal">
 								<div>
-									<div class="card-head">
-										<div>
-											<span
-												class={
-													app.kind === 'Game'
-														? 'pill'
-														: 'pill pill-accent'
-												}
-												style="margin-bottom: 8px;"
-											>
-												{app.kind}
-											</span>
-											<h4 style="font-size: 1.08rem; margin-bottom: 4px;">
-												{app.name}
-											</h4>
+									<div class="media-frame" style="margin-bottom: 14px;">
+										<button
+											class="media-trigger media-trigger--feature"
+											type="button"
+											aria-label={`Enlarge ${app.name} feature graphic`}
+											data-lightbox-src={app.featureImage}
+											data-lightbox-alt={`${app.name} mobile store feature graphic`}
+											data-lightbox-title={app.name}
+											data-lightbox-kind={`${app.kind} · iOS & Android`}
+											data-lightbox-href={app.appStoreUrl}
+											data-lightbox-external="true"
+										>
+											<img
+												src={app.featureImage}
+												alt={`${app.name} mobile store feature graphic`}
+												width="960"
+												height="469"
+												loading="lazy"
+												decoding="async"
+											/>
+											<span class="media-zoom-hint">Enlarge</span>
+										</button>
+									</div>
+									<div class="card-head" style="align-items: center;">
+										<div class="app-title-row">
+											<img
+												class="app-icon-img"
+												src={app.iconImage}
+												alt={`${app.name} app icon`}
+												width="46"
+												height="46"
+												loading="lazy"
+												decoding="async"
+											/>
+											<div>
+												<span
+													class={
+														app.kind === 'Game'
+															? 'pill'
+															: 'pill pill-accent'
+													}
+													style="margin-bottom: 4px; padding: 2px 9px; font-size: 0.7rem;"
+												>
+													{app.kind}
+												</span>
+												<h4 style="font-size: 1.05rem; margin-bottom: 0;">
+													{app.name}
+												</h4>
+											</div>
 										</div>
 										<span class="pill pill-neutral" style="font-family: var(--font-mono);">
 											{app.playListingLive ? 'iOS + Play' : 'iOS Live'}
 										</span>
 									</div>
-									<p style="font-size: 0.9rem; margin-bottom: 8px;">
+									<p style="font-size: 0.9rem; margin: 10px 0 6px;">
 										{app.tagline}
 									</p>
 									<p style="font-size: 0.78rem; font-family: var(--font-mono); margin: 0;">
