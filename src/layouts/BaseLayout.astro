@@ -12,9 +12,9 @@ const { title, description, canonicalPath = '/' } = Astro.props;
 const canonicalUrl = new URL(canonicalPath, STUDIO.domain).toString();
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
-const navItems = [
+const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 	{ href: '/', label: 'Studio & Portfolio' },
-	{ href: '/nexv', label: 'NEXV CLI' },
+	{ href: STUDIO.nexvDocsUrl, label: 'NEXV CLI', external: true },
 	{ href: '/pricing', label: 'Pricing' },
 	{ href: '/contact', label: 'Contact' },
 ];
@@ -91,12 +91,15 @@ const navItems = [
 					{
 						navItems.map((item) => {
 							const active =
-								currentPath === item.href ||
-								(item.href !== '/' && currentPath.startsWith(item.href));
+								!item.external &&
+								(currentPath === item.href ||
+									(item.href !== '/' && currentPath.startsWith(item.href)));
 							return (
 								<a
 									class="nav-link"
 									href={item.href}
+									target={item.external ? '_blank' : undefined}
+									rel={item.external ? 'noopener noreferrer' : undefined}
 									aria-current={active ? 'page' : undefined}
 								>
 									{item.label}
@@ -180,7 +183,13 @@ const navItems = [
 			>
 				{
 					navItems.map((item) => (
-						<a href={item.href}>{item.label}</a>
+						<a
+							href={item.href}
+							target={item.external ? '_blank' : undefined}
+							rel={item.external ? 'noopener noreferrer' : undefined}
+						>
+							{item.label}
+						</a>
 					))
 				}
 				<a href="/#about">About Founder</a>
@@ -262,8 +271,20 @@ const navItems = [
 					<div>
 						<h3 class="footer-title">Products</h3>
 						<ul class="footer-links">
-							<li><a href="/nexv">NEXV CLI &amp; Cloud Relay</a></li>
-							<li><a href="/nexv#pricing">NEXV Relay Pricing</a></li>
+							<li>
+								<a
+									href={STUDIO.nexvDocsUrl}
+									target="_blank"
+									rel="noopener noreferrer">NEXV CLI Website</a
+								>
+							</li>
+							<li>
+								<a
+									href={STUDIO.nexvPricingUrl}
+									target="_blank"
+									rel="noopener noreferrer">NEXV Relay Pricing</a
+								>
+							</li>
 							<li>
 								<a
 									href="https://asesmetra.vercel.app/"
@@ -310,7 +331,7 @@ const navItems = [
 								<a
 									href={STUDIO.nexvDocsUrl}
 									target="_blank"
-									rel="noopener noreferrer">NEXV GitHub Pages Docs</a
+									rel="noopener noreferrer">NEXV Web &amp; Docs</a
 								>
 							</li>
 						</ul>

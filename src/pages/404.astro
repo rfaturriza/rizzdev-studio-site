@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { STUDIO } from '../data/studio';
 ---
 
 <BaseLayout
@@ -18,7 +19,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 				</p>
 				<div class="hero-cta-row" style="margin-bottom: 0;">
 					<a class="btn btn-primary" href="/">Studio Home</a>
-					<a class="btn btn-secondary" href="/nexv">NEXV CLI &amp; Pricing</a>
+					<a
+						class="btn btn-secondary"
+						href={STUDIO.nexvDocsUrl}
+						target="_blank"
+						rel="noopener noreferrer">NEXV CLI Website</a
+					>
 					<a class="btn btn-ghost" href="/contact">Contact</a>
 				</div>
 			</article>

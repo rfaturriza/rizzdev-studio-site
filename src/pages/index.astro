@@ -28,7 +28,12 @@ import { FLAGSHIP_PRODUCTS, MOBILE_APPS, STUDIO } from '../data/studio';
 
 				<div class="hero-cta-row">
 					<a class="btn btn-primary" href="#products">Explore Products</a>
-					<a class="btn btn-secondary" href="/nexv">NEXV CLI &amp; Cloud Relay</a>
+					<a
+						class="btn btn-secondary"
+						href={STUDIO.nexvDocsUrl}
+						target="_blank"
+						rel="noopener noreferrer">NEXV CLI Website</a
+					>
 					<a class="btn btn-ghost" href="/contact">Contact Studio &rarr;</a>
 				</div>
 
@@ -121,7 +126,7 @@ import { FLAGSHIP_PRODUCTS, MOBILE_APPS, STUDIO } from '../data/studio';
 						<span class="chrome-dots" aria-hidden="true">
 							<span></span><span></span><span></span>
 						</span>
-						<span>rfaturriza.github.io/nexv-cli</span>
+						<span>nexv.rfaturriza.my.id</span>
 					</div>
 					<button
 						class="media-trigger media-trigger--16x10"
@@ -131,8 +136,8 @@ import { FLAGSHIP_PRODUCTS, MOBILE_APPS, STUDIO } from '../data/studio';
 						data-lightbox-alt="NEXV CLI v1.2.0 dark terminal and Post-Quantum runtime dashboard screenshot"
 						data-lightbox-title="NEXV CLI v1.2.0"
 						data-lightbox-kind="Developer Tool & Cloud Relay"
-						data-lightbox-href="/nexv"
-						data-lightbox-external="false"
+						data-lightbox-href={STUDIO.nexvDocsUrl}
+						data-lightbox-external="true"
 					>
 						<img
 							src="/images/products/nexv-cli.webp"
@@ -247,12 +252,17 @@ import { FLAGSHIP_PRODUCTS, MOBILE_APPS, STUDIO } from '../data/studio';
 						<code>relay.rfaturriza.my.id</code>.
 					</p>
 					<div class="hero-cta-row" style="margin-bottom: 0;">
-						<a class="btn btn-primary" href="/nexv">View NEXV &amp; Pricing</a>
 						<a
-							class="btn btn-secondary"
+							class="btn btn-primary"
 							href={STUDIO.nexvDocsUrl}
 							target="_blank"
-							rel="noopener noreferrer">Open Docs &amp; Demo</a
+							rel="noopener noreferrer">Open NEXV Website</a
+						>
+						<a
+							class="btn btn-secondary"
+							href={STUDIO.nexvPricingUrl}
+							target="_blank"
+							rel="noopener noreferrer">NEXV Pricing</a
 						>
 						<a
 							class="btn btn-ghost"
@@ -607,7 +617,11 @@ $ nexv doctor</code></pre>
 					<p>
 						RizzDev Studio serves as the umbrella home for my independent
 						commercial products: developer infrastructure like{' '}
-						<a href="/nexv">NEXV CLI</a>, vertical web SaaS like Asesmetra and
+						<a
+							href={STUDIO.nexvDocsUrl}
+							target="_blank"
+							rel="noopener noreferrer">NEXV CLI</a
+						>, vertical web SaaS like Asesmetra and
 						Kualivo, and consumer apps across iOS and Android.
 					</p>
 					<div class="card-actions" style="border-top: 0; padding-top: 4px;">
@@ -698,8 +712,11 @@ $ nexv doctor</code></pre>
 						</li>
 					</ul>
 					<div class="card-actions" style="border-top: 0; padding-top: 0;">
-						<a class="btn btn-primary btn-sm" href="/nexv#pricing"
-							>NEXV Cloud Pricing</a
+						<a
+							class="btn btn-primary btn-sm"
+							href={STUDIO.nexvPricingUrl}
+							target="_blank"
+							rel="noopener noreferrer">NEXV Cloud Pricing</a
 						>
 						<a class="btn btn-secondary btn-sm" href="/terms">Terms</a>
 						<a class="btn btn-secondary btn-sm" href="/privacy">Privacy</a>

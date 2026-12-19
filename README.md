@@ -5,7 +5,7 @@ Hybrid personal engineering portfolio of **Rizky Faturriza** and official web st
 ## Live URLs
 
 - **Studio Portfolio:** https://rfaturriza.my.id/
-- **NEXV CLI & Cloud Relay Pricing:** https://rfaturriza.my.id/nexv
+- **NEXV CLI & Cloud Relay Pricing:** https://nexv.rfaturriza.my.id/pricing/
 - **Pricing Directory:** https://rfaturriza.my.id/pricing
 - **Terms of Service:** https://rfaturriza.my.id/terms
 - **Privacy Policy:** https://rfaturriza.my.id/privacy

@@ -34,8 +34,8 @@ import { STUDIO } from '../data/studio';
 								data-lightbox-alt="NEXV CLI v1.2.0 preview"
 								data-lightbox-title="NEXV CLI v1.2.0"
 								data-lightbox-kind="Developer Tool & Cloud Relay"
-								data-lightbox-href="/nexv#pricing"
-								data-lightbox-external="false"
+								data-lightbox-href={STUDIO.nexvPricingUrl}
+								data-lightbox-external="true"
 							>
 								<img
 									src="/images/products/nexv-cli.webp"
@@ -112,8 +112,11 @@ import { STUDIO } from '../data/studio';
 						</ul>
 					</div>
 					<div class="card-actions">
-						<a class="btn btn-primary btn-sm" href="/nexv#pricing"
-							>Open NEXV Pricing Page</a
+						<a
+							class="btn btn-primary btn-sm"
+							href={STUDIO.nexvPricingUrl}
+							target="_blank"
+							rel="noopener noreferrer">Open NEXV Pricing &rarr;</a
 						>
 					</div>
 				</article>
@@ -129,7 +132,7 @@ import { STUDIO } from '../data/studio';
 								data-lightbox-alt="Asesmetra web SaaS preview"
 								data-lightbox-title="Asesmetra"
 								data-lightbox-kind="Web SaaS · EdTech"
-								data-lightbox-href="https://asesmetra.vercel.app/#pricing"
+								data-lightbox-href="https://asesmetra.vercel.app/pricing"
 								data-lightbox-external="true"
 							>
 								<img
@@ -154,7 +157,7 @@ import { STUDIO } from '../data/studio';
 					<div class="card-actions">
 						<a
 							class="btn btn-secondary btn-sm"
-							href="https://asesmetra.vercel.app/#pricing"
+							href="https://asesmetra.vercel.app/pricing"
 							target="_blank"
 							rel="noopener noreferrer">Open Asesmetra Pricing &rarr;</a
 						>

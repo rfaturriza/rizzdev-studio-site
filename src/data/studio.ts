@@ -11,6 +11,7 @@ export interface StudioProfile {
 	appStoreDevUrl: string;
 	adMobLine: string;
 	nexvDocsUrl: string;
+	nexvPricingUrl: string;
 	nexvRepoUrl: string;
 	nexvRelayUrl: string;
 	effectiveDate: string;
@@ -28,7 +29,8 @@ export const STUDIO: StudioProfile = {
 	appStoreDevUrl:
 		'https://apps.apple.com/pl/developer/rizky-faturriza/id1783565763',
 	adMobLine: 'google.com, pub-2622910246074431, DIRECT, f08c47fec0942fa0',
-	nexvDocsUrl: 'https://rfaturriza.github.io/nexv-cli/',
+	nexvDocsUrl: 'https://nexv.rfaturriza.my.id/',
+	nexvPricingUrl: 'https://nexv.rfaturriza.my.id/pricing/',
 	nexvRepoUrl: 'https://github.com/rfaturriza/nexv-cli',
 	nexvRelayUrl: 'https://relay.rfaturriza.my.id',
 	effectiveDate: 'December 19, 2026',
@@ -68,13 +70,13 @@ export const FLAGSHIP_PRODUCTS: StudioProduct[] = [
 		screenshotAlt: 'NEXV CLI v1.2.0 dark terminal and Post-Quantum runtime dashboard screenshot',
 		screenshotWidth: 1280,
 		screenshotHeight: 800,
-		primaryUrl: '/nexv',
-		primaryLabel: 'Product & Pricing',
-		secondaryUrl: 'https://rfaturriza.github.io/nexv-cli/',
-		secondaryLabel: 'Docs & Live Demo',
-		pricingUrl: '/nexv#pricing',
+		primaryUrl: 'https://nexv.rfaturriza.my.id/',
+		primaryLabel: 'Visit NEXV Web',
+		secondaryUrl: 'https://nexv.rfaturriza.my.id/pricing/',
+		secondaryLabel: 'NEXV Pricing',
+		pricingUrl: 'https://nexv.rfaturriza.my.id/pricing/',
 		pricingSummary: 'CLI & Free Relay $0 · Pro $9/mo · Team $29/mo',
-		externalPrimary: false,
+		externalPrimary: true,
 		highlights: [
 			'Post-Quantum hybrid X25519 + ML-KEM-768 & Ed25519 + ML-DSA-65',
 			'Local SQLite offline-first vault + CI/CD OIDC Policy Gate',
@@ -95,9 +97,9 @@ export const FLAGSHIP_PRODUCTS: StudioProduct[] = [
 		screenshotHeight: 800,
 		primaryUrl: 'https://asesmetra.vercel.app/',
 		primaryLabel: 'Visit Asesmetra',
-		secondaryUrl: 'https://asesmetra.vercel.app/#pricing',
+		secondaryUrl: 'https://asesmetra.vercel.app/pricing',
 		secondaryLabel: 'Asesmetra Pricing',
-		pricingUrl: 'https://asesmetra.vercel.app/',
+		pricingUrl: 'https://asesmetra.vercel.app/pricing',
 		pricingSummary: 'Separate plans on asesmetra.vercel.app (Free to Team/Enterprise)',
 		externalPrimary: true,
 		highlights: [
@@ -286,115 +288,3 @@ export const MOBILE_APPS: MobileAppItem[] = RAW_MOBILE_APPS.map((item) => ({
 	featureImage: `/images/apps/${item.slug}-feature.webp`,
 	iconImage: `/images/apps/${item.slug}-icon.webp`,
 }));
-
-export interface NexvTier {
-	id: 'offline' | 'free' | 'pro' | 'team';
-	name: string;
-	badge: string;
-	monthlyPrice: string;
-	annualPrice: string;
-	annualNote: string;
-	description: string;
-	commitsLimit: string;
-	storageLimit: string;
-	invitesLimit: string;
-	noncesLimit: string;
-	features: string[];
-	highlighted?: boolean;
-	ctaLabel: string;
-	ctaHref: string;
-}
-
-export const NEXV_TIERS: NexvTier[] = [
-	{
-		id: 'offline',
-		name: 'Local Offline',
-		badge: 'Default',
-		monthlyPrice: '$0',
-		annualPrice: '$0',
-		annualNote: 'Forever free · Open source (MIT / Apache-2.0)',
-		description:
-			'Local-first encrypted vault in SQLite + OS Keyring with zero cloud connection required.',
-		commitsLimit: 'Unlimited (local)',
-		storageLimit: 'Unlimited local disk',
-		invitesLimit: 'N/A',
-		noncesLimit: 'N/A',
-		features: [
-			'AES-256-GCM secrets + Argon2id Recovery Kit',
-			'Post-Quantum v2-pq-hybrid key wrapping',
-			'AI-agent redaction guard & nexv mcp-proxy',
-			'Tamper-evident local BLAKE3 + Ed25519/ML-DSA-65 audit log',
-		],
-		ctaLabel: 'Install CLI',
-		ctaHref: '#quickstart',
-	},
-	{
-		id: 'free',
-		name: 'Hosted Free Tier',
-		badge: 'Zero-Knowledge Relay',
-		monthlyPrice: '$0',
-		annualPrice: '$0',
-		annualNote: 'No card required · Compact anytime via nexv vault compact',
-		description:
-			'Opt-in hosted encrypted team sync on relay.rfaturriza.my.id with Edge WAF protection.',
-		commitsLimit: '250 / env',
-		storageLimit: '5 MiB / env',
-		invitesLimit: '64 pending / env',
-		noncesLimit: '10,000 window',
-		features: [
-			'Multi-device PQ pairing & signed delta sync',
-			'GitHub / GitLab / K8s OIDC Policy Gate',
-			'Automatic compaction hint in nexv doctor (>= 80%)',
-			'4 MiB max packet & 120 req/min/IP Edge WAF',
-		],
-		ctaLabel: 'Use Free Relay',
-		ctaHref: '#quickstart',
-	},
-	{
-		id: 'pro',
-		name: 'Hosted Pro',
-		badge: 'Most Popular',
-		monthlyPrice: '$9',
-		annualPrice: '$90',
-		annualNote: '$7.50/mo billed annually (~17% off)',
-		description:
-			'20x larger sync history and 10x storage quota per project/environment for active indie teams.',
-		commitsLimit: '5,000 / env',
-		storageLimit: '50 MiB / env',
-		invitesLimit: '256 pending / env',
-		noncesLimit: '50,000 window',
-		highlighted: true,
-		features: [
-			'Zero-knowledge D1 entitlement keyed only on opaque project_id',
-			'20x commit headroom & 10x encrypted blob storage per env',
-			'Zero PII or plaintext stored on RizzDev Studio relay infrastructure',
-			'14-day direct web subscription refund guarantee',
-		],
-		ctaLabel: 'Request Pro Activation',
-		ctaHref:
-			'mailto:me@rfaturriza.my.id?subject=NEXV%20Cloud%20Relay%20Pro%20Plan%20($9/mo)',
-	},
-	{
-		id: 'team',
-		name: 'Hosted Team',
-		badge: 'Organization Scale',
-		monthlyPrice: '$29',
-		annualPrice: '$290',
-		annualNote: '$24.17/mo billed annually (~17% off)',
-		description:
-			'High-throughput CI/CD OIDC capacity and 25,000 commits per scope for multi-env engineering orgs.',
-		commitsLimit: '25,000 / env',
-		storageLimit: '250 MiB / env',
-		invitesLimit: '512 pending / env',
-		noncesLimit: '100,000 window',
-		features: [
-			'100x Free commit quota & 50x encrypted storage per scope',
-			'512 device invitations & 100,000 replay nonce window',
-			'Priority onboarding support via me@rfaturriza.my.id',
-			'Self-host parity with open-source cloud/cf-relay/',
-		],
-		ctaLabel: 'Request Team Activation',
-		ctaHref:
-			'mailto:me@rfaturriza.my.id?subject=NEXV%20Cloud%20Relay%20Team%20Plan%20($29/mo)',
-	},
-];
