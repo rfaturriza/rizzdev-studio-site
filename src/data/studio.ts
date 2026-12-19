@@ -143,6 +143,7 @@ export interface MobileAppItem {
 	iconImage: string;
 	webUrl: string;
 	appStoreUrl: string;
+	appStoreListingLive: boolean;
 	playStoreUrl: string;
 	playListingLive: boolean;
 }
@@ -156,6 +157,7 @@ const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 		tagline: 'Tactile neon block puzzle with daily global seeds.',
 		webUrl: 'https://blockpulse-rizzdev.vercel.app',
 		appStoreUrl: 'https://apps.apple.com/app/id6848011430',
+		appStoreListingLive: true,
 		playStoreUrl:
 			'https://play.google.com/store/apps/details?id=com.rizzdev.blockpulse',
 		playListingLive: true,
@@ -168,6 +170,7 @@ const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 		tagline: 'Juicy cosmic physics orb dropper and merge puzzle.',
 		webUrl: 'https://mergedrop-rizzdev.vercel.app',
 		appStoreUrl: 'https://apps.apple.com/app/id6848012409',
+		appStoreListingLive: true,
 		playStoreUrl:
 			'https://play.google.com/store/apps/details?id=com.rizzdev.mergedrop',
 		playListingLive: true,
@@ -180,6 +183,7 @@ const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 		tagline: 'Serene ASMR crystalline liquid and prism color sorter.',
 		webUrl: 'https://prismsort-rizzdev.vercel.app',
 		appStoreUrl: 'https://apps.apple.com/app/id6848012720',
+		appStoreListingLive: true,
 		playStoreUrl:
 			'https://play.google.com/store/apps/details?id=com.rizzdev.prismsort',
 		playListingLive: true,
@@ -192,6 +196,7 @@ const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 		tagline: 'Millisecond reflex, timing, and accuracy benchmarks.',
 		webUrl: 'https://reflexlab-rizzdev.vercel.app',
 		appStoreUrl: 'https://apps.apple.com/app/id6848012946',
+		appStoreListingLive: true,
 		playStoreUrl:
 			'https://play.google.com/store/apps/details?id=com.rizzdev.reflexlab',
 		playListingLive: true,
@@ -204,6 +209,7 @@ const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 		tagline: 'Pass-and-play party impostor and undercover word game.',
 		webUrl: 'https://spywave-rizzdev.vercel.app',
 		appStoreUrl: 'https://apps.apple.com/app/id6848013364',
+		appStoreListingLive: true,
 		playStoreUrl:
 			'https://play.google.com/store/apps/details?id=com.rizzdev.spywave',
 		playListingLive: true,
@@ -216,6 +222,7 @@ const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 		tagline: 'Aesthetic Pomodoro timer with ambient audio and terrarium.',
 		webUrl: 'https://focusbloom-rizzdev.vercel.app',
 		appStoreUrl: 'https://apps.apple.com/app/id6848014219',
+		appStoreListingLive: true,
 		playStoreUrl:
 			'https://play.google.com/store/apps/details?id=com.rizzdev.focusbloom',
 		playListingLive: true,
@@ -228,9 +235,10 @@ const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 		tagline: 'Minimalist heatmap habit tracker and yearly poster maker.',
 		webUrl: 'https://gridstreak-rizzdev.vercel.app',
 		appStoreUrl: 'https://apps.apple.com/app/id6848014654',
+		appStoreListingLive: true,
 		playStoreUrl:
-			'https://play.google.com/store/apps/details?id=com.rizzdev.gridstreak',
-		playListingLive: true,
+			'https://play.google.com/store/apps/dev?id=5974850686775504930&hl=en',
+		playListingLive: false,
 	},
 	{
 		slug: 'fingerspin',
@@ -240,6 +248,7 @@ const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 		tagline: 'Multi-touch finger chooser and shareable spin wheel.',
 		webUrl: 'https://fingerspin-rizzdev.vercel.app',
 		appStoreUrl: 'https://apps.apple.com/app/id6848014883',
+		appStoreListingLive: true,
 		playStoreUrl:
 			'https://play.google.com/store/apps/dev?id=5974850686775504930&hl=en',
 		playListingLive: false,
@@ -251,7 +260,8 @@ const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 		bundleId: 'com.rizzdev.driftsleep',
 		tagline: 'Offline multi-layer sleep noise mixer and smart fade timer.',
 		webUrl: 'https://driftsleep-rizzdev.vercel.app',
-		appStoreUrl: 'https://apps.apple.com/app/id6848015272',
+		appStoreUrl: 'https://apps.apple.com/pl/developer/rizky-faturriza/id1783565763',
+		appStoreListingLive: false,
 		playStoreUrl:
 			'https://play.google.com/store/apps/dev?id=5974850686775504930&hl=en',
 		playListingLive: false,
@@ -264,6 +274,7 @@ const RAW_MOBILE_APPS: Omit<MobileAppItem, 'featureImage' | 'iconImage'>[] = [
 		tagline: 'Procedural gradient wallpaper, quote card & countdown studio.',
 		webUrl: 'https://auradeck-rizzdev.vercel.app',
 		appStoreUrl: 'https://apps.apple.com/app/id6848015693',
+		appStoreListingLive: true,
 		playStoreUrl:
 			'https://play.google.com/store/apps/dev?id=5974850686775504930&hl=en',
 		playListingLive: false,

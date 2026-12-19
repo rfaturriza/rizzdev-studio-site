@@ -498,7 +498,9 @@ $ nexv doctor</code></pre>
 											data-lightbox-alt={`${app.name} mobile store feature graphic`}
 											data-lightbox-title={app.name}
 											data-lightbox-kind={`${app.kind} · iOS & Android`}
-											data-lightbox-href={app.appStoreUrl}
+											data-lightbox-href={
+												app.appStoreListingLive ? app.appStoreUrl : app.webUrl
+											}
 											data-lightbox-external="true"
 										>
 											<img
@@ -540,7 +542,13 @@ $ nexv doctor</code></pre>
 											</div>
 										</div>
 										<span class="pill pill-neutral" style="font-family: var(--font-mono);">
-											{app.playListingLive ? 'iOS + Play' : 'iOS Live'}
+											{
+												app.appStoreListingLive && app.playListingLive
+													? 'iOS + Play'
+													: app.appStoreListingLive
+														? 'iOS Live'
+														: 'In Review'
+											}
 										</span>
 									</div>
 									<p style="font-size: 0.9rem; margin: 10px 0 6px;">
@@ -558,7 +566,7 @@ $ nexv doctor</code></pre>
 										target="_blank"
 										rel="noopener noreferrer"
 									>
-										App Store
+										{app.appStoreListingLive ? 'App Store' : 'App Store Profile'}
 									</a>
 									<a
 										class="btn btn-secondary btn-sm"
