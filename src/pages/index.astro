@@ -1,11 +1,20 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { FLAGSHIP_PRODUCTS, MOBILE_APPS, STUDIO } from '../data/studio';
+import {
+	FLAGSHIP_PRODUCTS,
+	GAME_APPS,
+	LEARNIN_APP,
+	STUDIO,
+	UTILITY_APPS,
+} from '../data/studio';
+
+const totalProducts =
+	GAME_APPS.length + UTILITY_APPS.length + 1 + FLAGSHIP_PRODUCTS.length;
 ---
 
 <BaseLayout
-	title="RizzDev Studio — Rizky Faturriza | Developer Tools, SaaS & Mobile Apps"
-	description="Personal software studio of Rizky Faturriza in Indonesia. Creator of NEXV CLI, Asesmetra, Kualivo, and mobile apps & games on Google Play and Apple App Store."
+	title="RizzDev Studio — Small apps. Sharp craft. | Indie Apps, Games & SaaS"
+	description="Indie app and game studio from Jakarta, Indonesia operated by Rizky Faturriza. Offline-first mobile apps, puzzle games, Learnin, NEXV CLI, Asesmetra, and Kualivo."
 	canonicalPath="/"
 >
 	<section class="hero">
@@ -13,39 +22,85 @@ import { FLAGSHIP_PRODUCTS, MOBILE_APPS, STUDIO } from '../data/studio';
 			<div>
 				<span class="pill pill-accent">
 					<span class="dot-live" aria-hidden="true"></span>
-					Rizky Faturriza &middot; RizzDev Studio &middot; Indonesia
+					<span data-i18n-id="INDIE STUDIO · JAKARTA, INDONESIA">
+						INDIE STUDIO · JAKARTA, INDONESIA
+					</span>
 				</span>
-				<h1 style="margin-top: 16px;">
-					Engineering developer tools, web SaaS, and mobile software built for real production use.
+				<h1 style="margin-top: 16px;" data-i18n-id={STUDIO.taglineId}>
+					{STUDIO.taglineEn}
 				</h1>
-				<p class="lead">
-					I’m <strong>{STUDIO.operator}</strong>, a software engineer building and
-					operating independent software products under{' '}
-					<strong>{STUDIO.name}</strong> — from Post-Quantum security CLIs and
-					multi-tenant web platforms to cross-platform mobile apps and puzzle
-					games.
+				<p
+					class="hero-subline"
+					data-i18n-id="RizzDev Studio · Cepat dibuka, rapi dikerjakan, tanpa distraksi."
+				>
+					RizzDev Studio · Fast to open, sharply crafted, zero clutter.
+				</p>
+				<p
+					class="lead"
+					data-i18n-id="Dibuat oleh Rizky Faturriza di RizzDev Studio. App utilitas offline-first, game puzzle ringan, aplikasi belajar Learnin, dan developer tools — dibangun rapi untuk dipakai tiap hari."
+				>
+					Built by Rizky Faturriza at RizzDev Studio. Offline-first utility apps,
+					clean puzzle games, interactive learning via Learnin, and developer tools
+					— engineered cleanly without distracting clutter.
 				</p>
 
 				<div class="hero-cta-row">
-					<a class="btn btn-primary" href="#products">Explore Products</a>
+					<a
+						class="btn btn-spark"
+						href="#catalog"
+						data-i18n-id="Lihat App & Game"
+					>
+						Explore Apps &amp; Games
+					</a>
 					<a
 						class="btn btn-secondary"
-						href={STUDIO.nexvDocsUrl}
+						href={STUDIO.playStoreDevUrl}
 						target="_blank"
-						rel="noopener noreferrer">NEXV CLI Website</a
+						rel="noopener noreferrer"
 					>
-					<a class="btn btn-ghost" href="/contact">Contact Studio &rarr;</a>
+						Google Play
+					</a>
+					<a
+						class="btn btn-secondary"
+						href={STUDIO.appStoreDevUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						App Store
+					</a>
 				</div>
 
-				<div class="hero-meta-links">
+				<div class="link-hub-bar" aria-label="Studio Quick Links">
+					<a
+						href={STUDIO.instagramUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						<svg
+							width="15"
+							height="15"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"
+						>
+							<rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+							<path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+							<line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+						</svg>
+						<span>{STUDIO.instagramHandle}</span>
+					</a>
 					<a
 						href={STUDIO.githubUrl}
 						target="_blank"
 						rel="noopener noreferrer"
 					>
 						<svg
-							width="16"
-							height="16"
+							width="15"
+							height="15"
 							viewBox="0 0 24 24"
 							fill="none"
 							stroke="currentColor"
@@ -57,425 +112,194 @@ import { FLAGSHIP_PRODUCTS, MOBILE_APPS, STUDIO } from '../data/studio';
 							<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
 							<path d="M9 18c-4.51 2-5-2-7-2"></path>
 						</svg>
-						GitHub
+						<span>GitHub</span>
 					</a>
-					<a
-						href={STUDIO.playStoreDevUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<svg
-							width="16"
-							height="16"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<polygon points="5 3 19 12 5 21 5 3"></polygon>
-						</svg>
-						Google Play Developer
-					</a>
-					<a
-						href={STUDIO.appStoreDevUrl}
-						target="_blank"
-						rel="noopener noreferrer"
-					>
-						<svg
-							width="16"
-							height="16"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
-							<line x1="12" y1="18" x2="12.01" y2="18"></line>
-						</svg>
-						Apple App Store
-					</a>
-					<a href={`mailto:${STUDIO.email}`}>
-						<svg
-							width="16"
-							height="16"
-							viewBox="0 0 24 24"
-							fill="none"
-							stroke="currentColor"
-							stroke-width="2"
-							stroke-linecap="round"
-							stroke-linejoin="round"
-							aria-hidden="true"
-						>
-							<rect width="20" height="16" x="2" y="4" rx="2"></rect>
-							<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-						</svg>
-						{STUDIO.email}
-					</a>
+					<a href="/pricing" data-i18n-id="Harga Produk">Pricing</a>
+					<a href="/brand">Brand Kit</a>
+					<a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>
 				</div>
 			</div>
 
-			<div class="hero-showcase reveal">
-				<div class="media-frame">
-					<div class="media-chrome">
-						<span class="chrome-dots" aria-hidden="true">
-							<span></span><span></span><span></span>
-						</span>
-						<span>nexv.rfaturriza.my.id</span>
-					</div>
-					<button
-						class="media-trigger media-trigger--16x10"
-						type="button"
-						aria-label="Enlarge NEXV CLI screenshot"
-						data-lightbox-src="/images/products/nexv-cli.webp"
-						data-lightbox-alt="NEXV CLI v1.2.0 dark terminal and Post-Quantum runtime dashboard screenshot"
-						data-lightbox-title="NEXV CLI v1.2.0"
-						data-lightbox-kind="Developer Tool & Cloud Relay"
-						data-lightbox-href={STUDIO.nexvDocsUrl}
-						data-lightbox-external="true"
-					>
-						<img
-							src="/images/products/nexv-cli.webp"
-							alt="NEXV CLI v1.2.0 dark terminal and Post-Quantum runtime dashboard screenshot"
-							width="1280"
-							height="800"
-							loading="eager"
-							fetchpriority="high"
-							decoding="async"
-						/>
-						<span class="media-zoom-hint">Click to zoom</span>
-					</button>
+			<div class="studio-bento reveal">
+				<div class="studio-bento-top">
+					<span>RIZZDEV STUDIO · 04 PILLARS</span>
+					<span class="pill pill-accent" style="font-size: 0.68rem;">
+						Link-in-Bio Hub
+					</span>
 				</div>
 
-				<div class="hero-subgrid">
-					<div class="media-frame">
-						<div class="media-chrome">
-							<span class="chrome-dots" aria-hidden="true">
-								<span></span><span></span><span></span>
-							</span>
-							<span>asesmetra.vercel.app</span>
-						</div>
-						<button
-							class="media-trigger media-trigger--16x10"
-							type="button"
-							aria-label="Enlarge Asesmetra screenshot"
-							data-lightbox-src="/images/products/asesmetra.webp"
-							data-lightbox-alt="Asesmetra Computer-Assisted Testing multi-tenant SaaS homepage screenshot"
-							data-lightbox-title="Asesmetra"
-							data-lightbox-kind="Web SaaS · EdTech"
-							data-lightbox-href="https://asesmetra.vercel.app/"
-							data-lightbox-external="true"
-						>
+				<div class="studio-bento-grid">
+					<a class="bento-tile" href="#pillar-games">
+						<span class="pill pill-game" style="align-self: flex-start;">Game</span>
+						<div class="bento-tile-row">
 							<img
-								src="/images/products/asesmetra.webp"
-								alt="Asesmetra Computer-Assisted Testing multi-tenant SaaS homepage screenshot"
-								width="1280"
-								height="800"
+								src="/images/apps/blockpulse-icon.webp"
+								alt="BlockPulse icon"
+								width="38"
+								height="38"
 								loading="eager"
-								decoding="async"
 							/>
-							<span class="media-zoom-hint">Zoom</span>
-						</button>
-					</div>
+							<div>
+								<div class="bento-tile-name">BlockPulse +5</div>
+								<div class="bento-tile-meta" data-i18n-id="Game puzzle & pesta">
+									Puzzle &amp; party
+								</div>
+							</div>
+						</div>
+					</a>
 
-					<div class="media-frame">
-						<div class="media-chrome">
-							<span class="chrome-dots" aria-hidden="true">
-								<span></span><span></span><span></span>
-							</span>
-							<span>kualivo.vercel.app</span>
-						</div>
-						<button
-							class="media-trigger media-trigger--16x10"
-							type="button"
-							aria-label="Enlarge Kualivo screenshot"
-							data-lightbox-src="/images/products/kualivo.webp"
-							data-lightbox-alt="Kualivo digital QR menu and restaurant ordering SaaS screenshot"
-							data-lightbox-title="Kualivo"
-							data-lightbox-kind="Web SaaS · Hospitality & POS"
-							data-lightbox-href="https://kualivo.vercel.app/"
-							data-lightbox-external="true"
-						>
+					<a class="bento-tile" href="#pillar-apps">
+						<span class="pill pill-app" style="align-self: flex-start;">App</span>
+						<div class="bento-tile-row">
 							<img
-								src="/images/products/kualivo.webp"
-								alt="Kualivo digital QR menu and restaurant ordering SaaS screenshot"
-								width="1280"
-								height="800"
+								src="/images/apps/formready-icon.webp"
+								alt="FormReady icon"
+								width="38"
+								height="38"
 								loading="eager"
-								decoding="async"
 							/>
-							<span class="media-zoom-hint">Zoom</span>
-						</button>
-					</div>
+							<div>
+								<div class="bento-tile-name">FormReady +9</div>
+								<div class="bento-tile-meta" data-i18n-id="Utilitas offline-first">
+									Offline utilities
+								</div>
+							</div>
+						</div>
+					</a>
+
+					<a class="bento-tile" href="#pillar-learn">
+						<span class="pill pill-learn" style="align-self: flex-start;">Learn</span>
+						<div class="bento-tile-row">
+							<img
+								src="/images/apps/learnin-icon.webp"
+								alt="Learnin icon"
+								width="38"
+								height="38"
+								loading="eager"
+							/>
+							<div>
+								<div class="bento-tile-name">Learnin</div>
+								<div class="bento-tile-meta">Code, SQL, Python AI</div>
+							</div>
+						</div>
+					</a>
+
+					<a class="bento-tile" href="#dev-web">
+						<span class="pill pill-dev" style="align-self: flex-start;">Dev &amp; Web</span>
+						<div class="bento-tile-row">
+							<span class="bento-cli-icon" aria-hidden="true">&gt;_</span>
+							<div>
+								<div class="bento-tile-name">NEXV · SaaS</div>
+								<div class="bento-tile-meta" data-i18n-id="CLI, Asesmetra, Kualivo">
+									CLI &amp; web tools
+								</div>
+							</div>
+						</div>
+					</a>
 				</div>
 
 				<div class="proof-strip">
 					<div class="stat-mini">
-						<span class="stat-value">13+</span>
-						<span class="stat-label">Shipped products</span>
+						<span class="stat-value">{totalProducts}</span>
+						<span class="stat-label" data-i18n-id="Produk Rilis">Shipped Products</span>
 					</div>
 					<div class="stat-mini">
-						<span class="stat-value">v1.2.0</span>
-						<span class="stat-label">NEXV PQ runtime</span>
+						<span class="stat-value">{GAME_APPS.length}</span>
+						<span class="stat-label" data-i18n-id="Game Mobile">Games</span>
 					</div>
 					<div class="stat-mini">
-						<span class="stat-value">2 Stores</span>
-						<span class="stat-label">Play &amp; App Store</span>
+						<span class="stat-value">{UTILITY_APPS.length + 1}</span>
+						<span class="stat-label" data-i18n-id="App & Belajar">Apps &amp; Learn</span>
 					</div>
 					<div class="stat-mini">
-						<span class="stat-value">Cloudflare</span>
-						<span class="stat-label">Edge WAF &amp; Relay</span>
+						<span class="stat-value">Jakarta</span>
+						<span class="stat-label" data-i18n-id="Indie Studio">Indie Craft</span>
 					</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="section" style="padding-top: 12px;">
-		<div class="container">
-			<div class="spotlight-card reveal">
-				<div>
-					<span class="pill pill-accent">Flagship Open-Source &amp; Cloud SaaS</span>
-					<h2 style="margin-top: 14px;">
-						NEXV CLI v1.2.0 — Post-Quantum Secrets &amp; AI-Agent Firewall
-					</h2>
-					<p>
-						Run commands with zero <code>.env</code> plaintext sprawl on disk, wrap keys in
-						<code>X25519 + ML-KEM-768</code>, guard MCP and AI coding agent
-						subprocesses against secret exfiltration, and optionally synchronize
-						encrypted commits across laptops and CI/CD via{' '}
-						<code>relay.rfaturriza.my.id</code>.
-					</p>
-					<div class="hero-cta-row" style="margin-bottom: 0;">
-						<a
-							class="btn btn-primary"
-							href={STUDIO.nexvDocsUrl}
-							target="_blank"
-							rel="noopener noreferrer">Open NEXV Website</a
-						>
-						<a
-							class="btn btn-secondary"
-							href={STUDIO.nexvPricingUrl}
-							target="_blank"
-							rel="noopener noreferrer">NEXV Pricing</a
-						>
-						<a
-							class="btn btn-ghost"
-							href={STUDIO.nexvRepoUrl}
-							target="_blank"
-							rel="noopener noreferrer">GitHub Repo &rarr;</a
-						>
-					</div>
-				</div>
-
-				<div class="terminal-box">
-					<div class="terminal-top">
-						<span>nexv v1.2.0 · zero-knowledge quickstart</span>
-						<button
-							class="copy-btn"
-							type="button"
-							data-copy-target="hero-nexv-code"
-							aria-label="Copy NEXV quickstart commands"
-						>
-							Copy
-						</button>
-					</div>
-					<pre
-						id="hero-nexv-code"
-						class="terminal-body"><code>$ brew install rfaturriza/tap/nexv
-$ nexv init --env dev
-$ nexv set STRIPE_KEY --from-stdin
-$ nexv relay set https://relay.rfaturriza.my.id
-$ nexv sync --push
-$ nexv doctor</code></pre>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section id="products" class="section">
+	<section id="catalog" class="section" style="padding-top: 24px;">
 		<div class="container">
 			<div class="section-header">
-				<span class="section-kicker">Product Catalog</span>
-				<h2>Software Built &amp; Operated by RizzDev Studio</h2>
-				<p>
-					Every SaaS and developer tool maintains its own dedicated product and
-					pricing page, operated cleanly under RizzDev Studio. Filter by pillar
-					below.
+				<span class="section-kicker">01 — 04 · ENDORSED CATALOG</span>
+				<h2 data-i18n-id="Karya & Produk RizzDev Studio">
+					All Products Built by RizzDev Studio
+				</h2>
+				<p
+					data-i18n-id="Mulai dari game ringan, utilitas harian offline-first, aplikasi belajar Learnin, hingga developer CLI dan SaaS web dengan halaman harga masing-masing."
+				>
+					From quick offline utilities and arcade games to interactive coding in
+					Learnin, developer CLIs, and web SaaS platforms — filter any pillar below.
 				</p>
 			</div>
 
-			<div class="filter-bar" role="group" aria-label="Filter products by category">
-				<button class="chip-btn" type="button" data-filter="all" aria-pressed="true">
-					All Products (13)
+			<div class="filter-bar" role="group" aria-label="Filter catalog by pillar">
+				<button
+					class="chip-btn"
+					type="button"
+					data-filter="all"
+					aria-pressed="true"
+					data-i18n-id={`Semua (${totalProducts})`}
+				>
+					All ({totalProducts})
 				</button>
 				<button
 					class="chip-btn"
 					type="button"
-					data-filter="developer-tools"
+					data-filter="games"
 					aria-pressed="false"
+					data-i18n-id={`Game (${GAME_APPS.length})`}
 				>
-					Developer Tools (1)
+					Games ({GAME_APPS.length})
 				</button>
 				<button
 					class="chip-btn"
 					type="button"
-					data-filter="saas"
+					data-filter="apps"
 					aria-pressed="false"
+					data-i18n-id={`Aplikasi (${UTILITY_APPS.length})`}
 				>
-					Web SaaS (2)
+					Apps ({UTILITY_APPS.length})
 				</button>
 				<button
 					class="chip-btn"
 					type="button"
-					data-filter="mobile"
+					data-filter="learn"
 					aria-pressed="false"
+					data-i18n-id="Belajar (1)"
 				>
-					Mobile Apps &amp; Games (10)
+					Learn (1)
+				</button>
+				<button
+					class="chip-btn"
+					type="button"
+					data-filter="dev-web"
+					aria-pressed="false"
+					data-i18n-id={`Dev & Web (${FLAGSHIP_PRODUCTS.length})`}
+				>
+					Dev &amp; Web ({FLAGSHIP_PRODUCTS.length})
 				</button>
 			</div>
 
-			<div id="flagship-grid" class="grid-3">
-				{
-					FLAGSHIP_PRODUCTS.map((item) => (
-						<article
-							class="card card-interactive product-card reveal"
-							data-category={item.category}
-						>
-							<div>
-								<div class="media-frame" style="margin-bottom: 16px;">
-									<button
-										class="media-trigger media-trigger--16x10"
-										type="button"
-										aria-label={`Enlarge ${item.name} screenshot`}
-										data-lightbox-src={item.screenshot}
-										data-lightbox-alt={item.screenshotAlt}
-										data-lightbox-title={item.name}
-										data-lightbox-kind={item.kindLabel}
-										data-lightbox-href={item.primaryUrl}
-										data-lightbox-external={item.externalPrimary ? 'true' : 'false'}
-									>
-										<img
-											src={item.screenshot}
-											alt={item.screenshotAlt}
-											width={item.screenshotWidth}
-											height={item.screenshotHeight}
-											loading="lazy"
-											decoding="async"
-										/>
-										<span class="media-zoom-hint">Enlarge</span>
-									</button>
-								</div>
-								<div class="card-head">
-									<div>
-										<span class="pill" style="margin-bottom: 10px;">
-											{item.kindLabel}
-										</span>
-										<h3>{item.name}</h3>
-									</div>
-									<span class="icon-badge" aria-hidden="true">
-										{item.category === 'developer-tools' ? (
-											<svg
-												width="20"
-												height="20"
-												viewBox="0 0 24 24"
-												fill="none"
-												stroke="currentColor"
-												stroke-width="2"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-											>
-												<polyline points="4 17 10 11 4 5"></polyline>
-												<line x1="12" y1="19" x2="20" y2="19"></line>
-											</svg>
-										) : (
-											<svg
-												width="20"
-												height="20"
-												viewBox="0 0 24 24"
-												fill="none"
-												stroke="currentColor"
-												stroke-width="2"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-											>
-												<rect width="18" height="18" x="3" y="3" rx="2"></rect>
-												<path d="M3 9h18M9 21V9"></path>
-											</svg>
-										)}
-									</span>
-								</div>
-								<p style="font-weight: 600; color: var(--text); margin-bottom: 8px;">
-									{item.tagline}
-								</p>
-								<p style="font-size: 0.93rem;">{item.description}</p>
-								<ul class="check-list">
-									{item.highlights.map((pt) => (
-										<li>
-											<svg
-												class="check-icon"
-												width="15"
-												height="15"
-												viewBox="0 0 24 24"
-												fill="none"
-												stroke="currentColor"
-												stroke-width="2.5"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-												aria-hidden="true"
-											>
-												<polyline points="20 6 9 17 4 12"></polyline>
-											</svg>
-											<span>{pt}</span>
-										</li>
-									))}
-								</ul>
-							</div>
-
-							<div>
-								<p style="font-size: 0.82rem; font-family: var(--font-mono); margin-bottom: 10px;">
-									{item.pricingSummary}
-								</p>
-								<div class="card-actions">
-									<a
-										class="btn btn-primary btn-sm"
-										href={item.primaryUrl}
-										target={item.externalPrimary ? '_blank' : undefined}
-										rel={item.externalPrimary ? 'noopener noreferrer' : undefined}
-									>
-										{item.primaryLabel}
-									</a>
-									{item.secondaryUrl && (
-										<a
-											class="btn btn-secondary btn-sm"
-											href={item.secondaryUrl}
-											target="_blank"
-											rel="noopener noreferrer"
-										>
-											{item.secondaryLabel}
-										</a>
-									)}
-								</div>
-							</div>
-						</article>
-					))
-				}
-			</div>
-
-			<div id="mobile-block" data-category="mobile">
-				<div class="mobile-section-bar">
+			<!-- Pillar 01: Games -->
+			<div id="pillar-games" class="pillar-section" data-pillar="games">
+				<div class="pillar-head">
 					<div>
-						<h3 style="margin-bottom: 4px;">
-							Mobile Apps &amp; Puzzle Games (iOS &amp; Android)
+						<span class="pillar-counter">01/04 · GAMES</span>
+						<h3
+							style="margin-bottom: 4px; font-size: 1.5rem;"
+							data-i18n-id="Game Puzzle, Arcade & Pesta"
+						>
+							Puzzle, Arcade &amp; Party Games
 						</h3>
-						<p style="margin: 0; font-size: 0.94rem;">
-							Lightweight offline-first utility apps and puzzle games published
-							under Rizky Faturriza / RizzDev Studio.
+						<p
+							style="margin: 0; font-size: 0.94rem;"
+							data-i18n-id="Dibuat rapi, dimainkan ringan. Bebas distraksi saat main, dengan iklan non-intrusif atau opsi hapus iklan."
+						>
+							Built clean, played light. Distraction-free sessions with non-intrusive
+							ads or optional one-time Remove Ads upgrades.
 						</p>
 					</div>
 					<div style="display: flex; flex-wrap: wrap; gap: 8px;">
@@ -483,20 +307,20 @@ $ nexv doctor</code></pre>
 							class="btn btn-secondary btn-sm"
 							href={STUDIO.playStoreDevUrl}
 							target="_blank"
-							rel="noopener noreferrer">Google Play Store</a
+							rel="noopener noreferrer">Google Play</a
 						>
 						<a
 							class="btn btn-secondary btn-sm"
 							href={STUDIO.appStoreDevUrl}
 							target="_blank"
-							rel="noopener noreferrer">Apple App Store</a
+							rel="noopener noreferrer">App Store</a
 						>
 					</div>
 				</div>
 
 				<div class="mobile-grid">
 					{
-						MOBILE_APPS.map((app) => (
+						GAME_APPS.map((app) => (
 							<article class="card card-interactive product-card reveal">
 								<div>
 									<div class="media-frame" style="margin-bottom: 14px;">
@@ -505,23 +329,21 @@ $ nexv doctor</code></pre>
 											type="button"
 											aria-label={`Enlarge ${app.name} feature graphic`}
 											data-lightbox-src={app.featureImage}
-											data-lightbox-alt={`${app.name} mobile store feature graphic`}
+											data-lightbox-alt={`${app.name} game preview graphic`}
 											data-lightbox-title={app.name}
-											data-lightbox-kind={`${app.kind} · iOS & Android`}
-											data-lightbox-href={
-												app.appStoreListingLive ? app.appStoreUrl : app.webUrl
-											}
+											data-lightbox-kind="Game · iOS & Android"
+											data-lightbox-href={app.playStoreUrl}
 											data-lightbox-external="true"
 										>
 											<img
 												src={app.featureImage}
-												alt={`${app.name} mobile store feature graphic`}
-												width="960"
-												height="469"
+												alt={`${app.name} game preview graphic`}
+												width="1024"
+												height="500"
 												loading="lazy"
 												decoding="async"
 											/>
-											<span class="media-zoom-hint">Enlarge</span>
+											<span class="media-zoom-hint">Zoom</span>
 										</button>
 									</div>
 									<div class="card-head" style="align-items: center;">
@@ -529,7 +351,7 @@ $ nexv doctor</code></pre>
 											<img
 												class="app-icon-img"
 												src={app.iconImage}
-												alt={`${app.name} app icon`}
+												alt={`${app.name} icon`}
 												width="46"
 												height="46"
 												loading="lazy"
@@ -537,16 +359,12 @@ $ nexv doctor</code></pre>
 											/>
 											<div>
 												<span
-													class={
-														app.kind === 'Game'
-															? 'pill'
-															: 'pill pill-accent'
-													}
-													style="margin-bottom: 4px; padding: 2px 9px; font-size: 0.7rem;"
+													class="pill pill-game"
+													style="margin-bottom: 4px; padding: 2px 9px; font-size: 0.68rem;"
 												>
-													{app.kind}
+													Game
 												</span>
-												<h4 style="font-size: 1.05rem; margin-bottom: 0;">
+												<h4 style="font-size: 1.06rem; margin-bottom: 0;">
 													{app.name}
 												</h4>
 											</div>
@@ -557,14 +375,19 @@ $ nexv doctor</code></pre>
 													? 'iOS + Play'
 													: app.appStoreListingLive
 														? 'iOS Live'
-														: 'In Review'
+														: app.playListingLive
+															? 'Play Live'
+															: 'In Review'
 											}
 										</span>
 									</div>
-									<p style="font-size: 0.9rem; margin: 10px 0 6px;">
+									<p
+										style="font-size: 0.91rem; margin: 10px 0 6px;"
+										data-i18n-id={app.taglineId}
+									>
 										{app.tagline}
 									</p>
-									<p style="font-size: 0.78rem; font-family: var(--font-mono); margin: 0;">
+									<p style="font-size: 0.76rem; font-family: var(--font-mono); margin: 0;">
 										{app.bundleId}
 									</p>
 								</div>
@@ -572,19 +395,19 @@ $ nexv doctor</code></pre>
 								<div class="card-actions">
 									<a
 										class="btn btn-secondary btn-sm"
-										href={app.appStoreUrl}
-										target="_blank"
-										rel="noopener noreferrer"
-									>
-										{app.appStoreListingLive ? 'App Store' : 'App Store Profile'}
-									</a>
-									<a
-										class="btn btn-secondary btn-sm"
 										href={app.playStoreUrl}
 										target="_blank"
 										rel="noopener noreferrer"
 									>
-										{app.playListingLive ? 'Google Play' : 'Play Store Profile'}
+										{app.playListingLive ? 'Google Play' : 'Play Profile'}
+									</a>
+									<a
+										class="btn btn-secondary btn-sm"
+										href={app.appStoreUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{app.appStoreListingLive ? 'App Store' : 'iOS Profile'}
 									</a>
 									<a
 										class="btn btn-ghost btn-sm"
@@ -600,37 +423,483 @@ $ nexv doctor</code></pre>
 					}
 				</div>
 			</div>
+
+			<!-- Pillar 02: Utility Apps -->
+			<div id="pillar-apps" class="pillar-section" data-pillar="apps">
+				<div class="pillar-head">
+					<div>
+						<span class="pillar-counter">02/04 · APPS</span>
+						<h3
+							style="margin-bottom: 4px; font-size: 1.5rem;"
+							data-i18n-id="Aplikasi Utilitas Offline-First"
+						>
+							Offline-First Utility Apps
+						</h3>
+						<p
+							style="margin: 0; font-size: 0.94rem;"
+							data-i18n-id="Tool kecil yang beres dalam hitungan detik — dari gabung PDF, patungan, servis kendaraan, kedaluwarsa, hingga fokus harian."
+						>
+							Focused tools that finish the job in seconds — PDF compression,
+							split bills, vehicle logs, expiry tracking, invoices, and deep work.
+						</p>
+					</div>
+				</div>
+
+				<div class="mobile-grid">
+					{
+						UTILITY_APPS.map((app) => (
+							<article class="card card-interactive product-card reveal">
+								<div>
+									<div class="media-frame" style="margin-bottom: 14px;">
+										<button
+											class="media-trigger media-trigger--feature"
+											type="button"
+											aria-label={`Enlarge ${app.name} feature graphic`}
+											data-lightbox-src={app.featureImage}
+											data-lightbox-alt={`${app.name} utility app preview graphic`}
+											data-lightbox-title={app.name}
+											data-lightbox-kind="App · iOS & Android"
+											data-lightbox-href={
+												app.playListingLive
+													? app.playStoreUrl
+													: app.appStoreListingLive
+														? app.appStoreUrl
+														: app.webUrl
+											}
+											data-lightbox-external="true"
+										>
+											<img
+												src={app.featureImage}
+												alt={`${app.name} utility app preview graphic`}
+												width="1024"
+												height="500"
+												loading="lazy"
+												decoding="async"
+											/>
+											<span class="media-zoom-hint">Zoom</span>
+										</button>
+									</div>
+									<div class="card-head" style="align-items: center;">
+										<div class="app-title-row">
+											<img
+												class="app-icon-img"
+												src={app.iconImage}
+												alt={`${app.name} icon`}
+												width="46"
+												height="46"
+												loading="lazy"
+												decoding="async"
+											/>
+											<div>
+												<span
+													class="pill pill-app"
+													style="margin-bottom: 4px; padding: 2px 9px; font-size: 0.68rem;"
+												>
+													App
+												</span>
+												<h4 style="font-size: 1.06rem; margin-bottom: 0;">
+													{app.name}
+												</h4>
+											</div>
+										</div>
+										<span class="pill pill-neutral" style="font-family: var(--font-mono);">
+											{
+												app.appStoreListingLive && app.playListingLive
+													? 'iOS + Play'
+													: app.playListingLive
+														? 'Play Live'
+														: app.appStoreListingLive
+															? 'iOS Live'
+															: 'In Review'
+											}
+										</span>
+									</div>
+									<p
+										style="font-size: 0.91rem; margin: 10px 0 6px;"
+										data-i18n-id={app.taglineId}
+									>
+										{app.tagline}
+									</p>
+									<p style="font-size: 0.76rem; font-family: var(--font-mono); margin: 0;">
+										{app.bundleId}
+									</p>
+								</div>
+
+								<div class="card-actions">
+									<a
+										class="btn btn-secondary btn-sm"
+										href={app.playStoreUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{app.playListingLive ? 'Google Play' : 'Play Profile'}
+									</a>
+									<a
+										class="btn btn-secondary btn-sm"
+										href={app.appStoreUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										{app.appStoreListingLive ? 'App Store' : 'iOS Profile'}
+									</a>
+									<a
+										class="btn btn-ghost btn-sm"
+										href={app.webUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+									>
+										Web &rarr;
+									</a>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</div>
+
+			<!-- Pillar 03: Learn (Learnin) -->
+			<div id="pillar-learn" class="pillar-section" data-pillar="learn">
+				<div class="pillar-head">
+					<div>
+						<span class="pillar-counter">03/04 · LEARN</span>
+						<h3
+							style="margin-bottom: 4px; font-size: 1.5rem;"
+							data-i18n-id="Belajar Coding & AI"
+						>
+							Interactive Learning
+						</h3>
+						<p
+							style="margin: 0; font-size: 0.94rem;"
+							data-i18n-id="Materi ringkas untuk latihan Code, SQL, dan Python AI lewat HP."
+						>
+							Focused interactive lessons built for mobile study without overwhelming screens.
+						</p>
+					</div>
+				</div>
+
+				<article class="learnin-spotlight reveal">
+					<img
+						class="learnin-icon-lg"
+						src={LEARNIN_APP.iconImage}
+						alt="Learnin: Code, SQL, Python AI app icon"
+						width="84"
+						height="84"
+						loading="lazy"
+						decoding="async"
+					/>
+					<div>
+						<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px;">
+							<span class="pill pill-learn">Learn</span>
+							<span class="pill pill-neutral" style="font-family: var(--font-mono);">
+								iOS + Play
+							</span>
+							<span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted);">
+								{LEARNIN_APP.bundleId}
+							</span>
+						</div>
+						<h4 style="font-size: 1.38rem; margin-bottom: 8px;">
+							{LEARNIN_APP.name}: {LEARNIN_APP.subtitle}
+						</h4>
+						<p
+							style="margin-bottom: 0; font-size: 0.96rem;"
+							data-i18n-id={LEARNIN_APP.taglineId}
+						>
+							{LEARNIN_APP.taglineEn}
+						</p>
+						<div class="track-pills">
+							{
+								LEARNIN_APP.tracks.map((track) => (
+									<span class="track-tag">{track}</span>
+								))
+							}
+						</div>
+					</div>
+					<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+						<a
+							class="btn btn-primary btn-sm"
+							href={LEARNIN_APP.playStoreUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Google Play
+						</a>
+						<a
+							class="btn btn-secondary btn-sm"
+							href={LEARNIN_APP.appStoreUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							App Store
+						</a>
+					</div>
+				</article>
+			</div>
+
+			<!-- Pillar 04: Dev & Web (NEXV CLI, Asesmetra, Kualivo) -->
+			<div id="dev-web" class="pillar-section" data-pillar="dev-web">
+				<div class="pillar-head">
+					<div>
+						<span class="pillar-counter">
+							04/04 · DEV &amp; WEB · ENDORSED BY RIZZDEV STUDIO
+						</span>
+						<h3
+							style="margin-bottom: 4px; font-size: 1.5rem;"
+							data-i18n-id="Developer Tools & Web SaaS"
+						>
+							Developer Tools &amp; Web SaaS
+						</h3>
+						<p
+							style="margin: 0; font-size: 0.94rem;"
+							data-i18n-id="Infrastruktur CLI open-source dan platform SaaS vertikal dengan halaman harga dan langganan langsung masing-masing."
+						>
+							Open-source security tooling and commercial web SaaS platforms,
+							each with dedicated documentation and independent subscription pricing.
+						</p>
+					</div>
+					<a class="btn btn-secondary btn-sm" href="/pricing" data-i18n-id="Direktori Harga">
+						Pricing Directory &rarr;
+					</a>
+				</div>
+
+				<div class="spotlight-card reveal">
+					<div>
+						<span class="pill pill-dev">CLI · Post-Quantum &amp; Zero-Knowledge</span>
+						<h4 style="margin-top: 12px; font-size: 1.45rem;">
+							NEXV CLI v1.2.0 — Encrypted Secrets &amp; AI-Agent Firewall
+						</h4>
+						<p
+							data-i18n-id="Jalankan perintah tanpa file .env teks biasa di disk, kunci rahasia dengan X25519 + ML-KEM-768, lindungi subproses AI agent dari kebocoran, dan sinkronisasi terenkripsi opsional via relay.rfaturriza.my.id."
+						>
+							Run commands with zero .env plaintext sprawl on disk, seal keys with
+							X25519 + ML-KEM-768, guard AI coding agent subprocesses against secret
+							leaks, and sync encrypted commits optionally via relay.rfaturriza.my.id.
+						</p>
+						<div class="hero-cta-row" style="margin-bottom: 0;">
+							<a
+								class="btn btn-primary btn-sm"
+								href={STUDIO.nexvDocsUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								data-i18n-id="Buka Web NEXV"
+							>
+								Open NEXV Website
+							</a>
+							<a
+								class="btn btn-secondary btn-sm"
+								href={STUDIO.nexvPricingUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								data-i18n-id="Harga NEXV"
+							>
+								NEXV Pricing
+							</a>
+							<a
+								class="btn btn-ghost btn-sm"
+								href={STUDIO.nexvRepoUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								GitHub &rarr;
+							</a>
+						</div>
+					</div>
+
+					<div class="terminal-box">
+						<div class="terminal-top">
+							<span>nexv v1.2.0 · zero-knowledge quickstart</span>
+							<button
+								class="copy-btn"
+								type="button"
+								data-copy-target="hero-nexv-code"
+								aria-label="Copy NEXV quickstart commands"
+							>
+								Copy
+							</button>
+						</div>
+						<pre
+							id="hero-nexv-code"
+							class="terminal-body"><code>$ brew install rfaturriza/tap/nexv
+$ nexv init --env dev
+$ nexv set API_SECRET --from-stdin
+$ nexv relay set https://relay.rfaturriza.my.id
+$ nexv sync --push
+$ nexv doctor</code></pre>
+					</div>
+				</div>
+
+				<div id="flagship-grid" class="grid-3">
+					{
+						FLAGSHIP_PRODUCTS.map((item) => (
+							<article class="card card-interactive product-card reveal">
+								<div>
+									<div class="media-frame" style="margin-bottom: 16px;">
+										<button
+											class="media-trigger media-trigger--16x10"
+											type="button"
+											aria-label={`Enlarge ${item.name} screenshot`}
+											data-lightbox-src={item.screenshot}
+											data-lightbox-alt={item.screenshotAlt}
+											data-lightbox-title={item.name}
+											data-lightbox-kind={item.kindLabel}
+											data-lightbox-href={item.primaryUrl}
+											data-lightbox-external={item.externalPrimary ? 'true' : 'false'}
+										>
+											<img
+												src={item.screenshot}
+												alt={item.screenshotAlt}
+												width={item.screenshotWidth}
+												height={item.screenshotHeight}
+												loading="lazy"
+												decoding="async"
+											/>
+											<span class="media-zoom-hint">Zoom</span>
+										</button>
+									</div>
+									<div class="card-head">
+										<div>
+											<span
+												class="pill pill-dev"
+												style="margin-bottom: 10px;"
+												data-i18n-id={item.kindLabelId}
+											>
+												{item.kindLabel}
+											</span>
+											<h4>{item.name}</h4>
+										</div>
+										<span class="icon-badge" aria-hidden="true">
+											{item.category === 'developer-tools' ? (
+												<svg
+													width="20"
+													height="20"
+													viewBox="0 0 24 24"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="2"
+													stroke-linecap="round"
+													stroke-linejoin="round"
+												>
+													<polyline points="4 17 10 11 4 5"></polyline>
+													<line x1="12" y1="19" x2="20" y2="19"></line>
+												</svg>
+											) : (
+												<svg
+													width="20"
+													height="20"
+													viewBox="0 0 24 24"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="2"
+													stroke-linecap="round"
+													stroke-linejoin="round"
+												>
+													<rect width="18" height="18" x="3" y="3" rx="2"></rect>
+													<path d="M3 9h18M9 21V9"></path>
+												</svg>
+											)}
+										</span>
+									</div>
+									<p
+										style="font-weight: 600; color: var(--text); margin-bottom: 8px;"
+										data-i18n-id={item.taglineId}
+									>
+										{item.tagline}
+									</p>
+									<p style="font-size: 0.92rem;" data-i18n-id={item.descriptionId}>
+										{item.description}
+									</p>
+									<ul class="check-list">
+										{item.highlights.map((pt, idx) => (
+											<li>
+												<svg
+													class="check-icon"
+													width="15"
+													height="15"
+													viewBox="0 0 24 24"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="2.5"
+													stroke-linecap="round"
+													stroke-linejoin="round"
+													aria-hidden="true"
+												>
+													<polyline points="20 6 9 17 4 12"></polyline>
+												</svg>
+												<span data-i18n-id={item.highlightsId[idx]}>{pt}</span>
+											</li>
+										))}
+									</ul>
+								</div>
+
+								<div>
+									<p
+										style="font-size: 0.8rem; font-family: var(--font-mono); margin-bottom: 10px;"
+										data-i18n-id={item.pricingSummaryId}
+									>
+										{item.pricingSummary}
+									</p>
+									<div class="card-actions">
+										<a
+											class="btn btn-primary btn-sm"
+											href={item.primaryUrl}
+											target={item.externalPrimary ? '_blank' : undefined}
+											rel={item.externalPrimary ? 'noopener noreferrer' : undefined}
+											data-i18n-id={item.primaryLabelId}
+										>
+											{item.primaryLabel}
+										</a>
+										{item.secondaryUrl && (
+											<a
+												class="btn btn-secondary btn-sm"
+												href={item.secondaryUrl}
+												target="_blank"
+												rel="noopener noreferrer"
+												data-i18n-id={item.secondaryLabelId}
+											>
+												{item.secondaryLabel}
+											</a>
+										)}
+									</div>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</div>
 		</div>
 	</section>
 
-	<section id="about" class="section" style="padding-top: 24px;">
+	<section id="about" class="section" style="padding-top: 20px;">
 		<div class="container">
 			<div class="grid-2">
 				<article class="card reveal">
-					<span class="section-kicker">About the Founder</span>
-					<h2>Rizky Faturriza — Software Engineer &amp; Indie Builder</h2>
-					<p>
-						Based in Indonesia, I specialize in mobile engineering, systems tooling
-						in Rust, applied cryptography, and full-stack web applications on
-						Cloudflare Workers, TypeScript, and PostgreSQL/SQLite.
+					<span class="section-kicker" data-i18n-id="TENTANG STUDIO">
+						About RizzDev Studio
+					</span>
+					<h2 data-i18n-id="Dibuat satu orang, dirawat serius.">
+						Built by one builder, maintained seriously.
+					</h2>
+					<p
+						data-i18n-id="Berbasis di Jakarta, Indonesia, aku membangun app mobile dan tool kecil yang cepat dibuka, fokus menyelesaikan satu pekerjaan dengan rapi, dan tidak penuh distraksi."
+					>
+						Based in Jakarta, Indonesia, I design and engineer focused mobile apps,
+						puzzle games, Rust security tooling, and web SaaS built to feel responsive,
+						handcrafted, and respectful of your time.
 					</p>
-					<p>
-						RizzDev Studio serves as the umbrella home for my independent
-						commercial products: developer infrastructure like{' '}
-						<a
-							href={STUDIO.nexvDocsUrl}
-							target="_blank"
-							rel="noopener noreferrer">NEXV CLI</a
-						>, vertical web SaaS like Asesmetra and
-						Kualivo, and consumer apps across iOS and Android.
+					<p
+						data-i18n-id="Semua rilis memakai satu nama RizzDev Studio agar pembaruan, catatan rilis, serta dukungan pengguna di Play Store, App Store, dan web tetap konsisten."
+					>
+						Every release ships under the unified RizzDev Studio mark — connecting
+						mobile stores, @rizzdev_studio updates on Instagram, and direct founder
+						support at me@rfaturriza.my.id.
 					</p>
 					<div class="card-actions" style="border-top: 0; padding-top: 4px;">
 						<a
 							class="btn btn-secondary btn-sm"
-							href={STUDIO.githubUrl}
+							href={STUDIO.instagramUrl}
 							target="_blank"
-							rel="noopener noreferrer">GitHub Profile</a
+							rel="noopener noreferrer">Instagram {STUDIO.instagramHandle}</a
 						>
+						<a class="btn btn-secondary btn-sm" href="/brand">Brand Kit</a>
 						<a class="btn btn-secondary btn-sm" href={`mailto:${STUDIO.email}`}
 							>{STUDIO.email}</a
 						>
@@ -638,14 +907,18 @@ $ nexv doctor</code></pre>
 				</article>
 
 				<article class="card reveal">
-					<span class="section-kicker">Commerce &amp; Transparency</span>
-					<h2>Separated Pricing, Direct Billing &amp; Clear Policies</h2>
-					<p>
-						Each RizzDev Studio product maintains clear, standalone plan pages and
-						zero hidden charges. Paid web subscriptions are processed directly on
-						our behalf via compliant online card/payment checkouts and settle
-						directly to our studio business account — we do not hold user funds or
-						act as an intermediary marketplace.
+					<span class="section-kicker" data-i18n-id="TRANSPARANSI HARGA & IKLAN">
+						Commerce &amp; Honesty
+					</span>
+					<h2 data-i18n-id="Harga terpisah, tagihan jelas, iklan jujur.">
+						Clear pricing, direct billing &amp; honest ad disclosures.
+					</h2>
+					<p
+						data-i18n-id="Setiap SaaS web dan relay punya paket harga tersendiri dengan jaminan refund 14 hari. Aplikasi mobile gratis didukung iklan non-intrusif dan pembelian dalam aplikasi opsional."
+					>
+						Each commercial SaaS and cloud relay maintains independent plan tiers with
+						a 14-day refund window. Free mobile apps and games are funded through
+						non-intrusive ads and optional in-app purchases shown transparently before checkout.
 					</p>
 					<ul class="check-list" style="margin-bottom: 16px;">
 						<li>
@@ -663,11 +936,9 @@ $ nexv doctor</code></pre>
 							>
 								<polyline points="20 6 9 17 4 12"></polyline>
 							</svg>
-							<span
-								>14-day refund window on direct web subscriptions (<a
-									href="/refund">Refund Policy</a
-								>)</span
-							>
+							<span data-i18n-id="Jaminan refund 14 hari untuk langganan web langsung">
+								14-day refund window on direct web subscriptions
+							</span>
 						</li>
 						<li>
 							<svg
@@ -684,11 +955,9 @@ $ nexv doctor</code></pre>
 							>
 								<polyline points="20 6 9 17 4 12"></polyline>
 							</svg>
-							<span
-								>Dedicated product pricing directory (<a href="/pricing"
-									>View Pricing Directory</a
-								>)</span
-							>
+							<span data-i18n-id="Direktori harga terpisah untuk NEXV, Asesmetra, dan Kualivo">
+								Separated pricing directory for NEXV, Asesmetra, and Kualivo
+							</span>
 						</li>
 						<li>
 							<svg
@@ -705,19 +974,16 @@ $ nexv doctor</code></pre>
 							>
 								<polyline points="20 6 9 17 4 12"></polyline>
 							</svg>
-							<span
-								>Direct founder support at <a href="/contact">Contact</a> or{' '}
-								<code>{STUDIO.email}</code></span
-							>
+							<span data-i18n-id="Dukungan langsung via email ke me@rfaturriza.my.id (1-2 hari kerja)">
+								Direct support response within 1–2 business days via {STUDIO.email}
+							</span>
 						</li>
 					</ul>
 					<div class="card-actions" style="border-top: 0; padding-top: 0;">
-						<a
-							class="btn btn-primary btn-sm"
-							href={STUDIO.nexvPricingUrl}
-							target="_blank"
-							rel="noopener noreferrer">NEXV Cloud Pricing</a
-						>
+						<a class="btn btn-primary btn-sm" href="/pricing" data-i18n-id="Lihat Harga">
+							Pricing Directory
+						</a>
+						<a class="btn btn-secondary btn-sm" href="/refund">Refund Policy</a>
 						<a class="btn btn-secondary btn-sm" href="/terms">Terms</a>
 						<a class="btn btn-secondary btn-sm" href="/privacy">Privacy</a>
 					</div>
@@ -729,9 +995,7 @@ $ nexv doctor</code></pre>
 	<script is:inline>
 		(function () {
 			var buttons = document.querySelectorAll('.chip-btn[data-filter]');
-			var cards = document.querySelectorAll('#flagship-grid [data-category]');
-			var mobileBlock = document.getElementById('mobile-block');
-			var flagshipGrid = document.getElementById('flagship-grid');
+			var sections = document.querySelectorAll('#catalog [data-pillar]');
 
 			buttons.forEach(function (btn) {
 				btn.addEventListener('click', function () {
@@ -740,21 +1004,11 @@ $ nexv doctor</code></pre>
 						b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
 					});
 
-					var visibleFlagship = 0;
-					cards.forEach(function (card) {
-						var cat = card.getAttribute('data-category');
-						var show = filter === 'all' || cat === filter;
-						card.classList.toggle('is-hidden', !show);
-						if (show) visibleFlagship++;
+					sections.forEach(function (sec) {
+						var pillar = sec.getAttribute('data-pillar');
+						var show = filter === 'all' || pillar === filter;
+						sec.classList.toggle('is-hidden', !show);
 					});
-
-					if (flagshipGrid) {
-						flagshipGrid.classList.toggle('is-hidden', visibleFlagship === 0);
-					}
-					if (mobileBlock) {
-						var showMobile = filter === 'all' || filter === 'mobile';
-						mobileBlock.classList.toggle('is-hidden', !showMobile);
-					}
 				});
 			});
 		})();

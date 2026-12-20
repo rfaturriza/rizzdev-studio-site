@@ -5,17 +5,25 @@ import { STUDIO } from '../data/studio';
 
 <BaseLayout
 	title="Product Pricing Directory — RizzDev Studio"
-	description="Separated pricing pages for each RizzDev Studio software product: NEXV Cloud Relay, Asesmetra, Kualivo, and mobile app in-app purchases."
+	description="Separated pricing pages for each RizzDev Studio software product: NEXV Cloud Relay, Asesmetra, Kualivo, and mobile apps & games in-app purchases."
 	canonicalPath="/pricing"
 >
 	<section class="page-hero">
 		<div class="container">
-			<span class="pill">Separated Per-Product Pricing</span>
-			<h1 style="margin-top: 14px;">RizzDev Studio Pricing Directory</h1>
-			<p class="lead" style="max-width: 740px;">
-				Because {STUDIO.name} operates multiple distinct software products across
-				developer tools, web SaaS, and mobile apps, each product maintains its own
-				dedicated pricing tiers and feature limits on its own product page.
+			<span class="pill pill-accent" data-i18n-id="HARGA TERPISAH PER PRODUK">
+				Separated Per-Product Pricing
+			</span>
+			<h1 style="margin-top: 14px;" data-i18n-id="Direktori Harga RizzDev Studio">
+				RizzDev Studio Pricing Directory
+			</h1>
+			<p
+				class="lead"
+				style="max-width: 740px;"
+				data-i18n-id="Setiap produk SaaS web, developer tool, dan aplikasi mobile RizzDev Studio mengelola paket harga dan batas fitur secara transparan di halaman produk masing-masing."
+			>
+				Because RizzDev Studio operates distinct software products across mobile
+				apps, developer tooling, and web SaaS, each product maintains clear,
+				dedicated pricing tiers on its own product page.
 			</p>
 		</div>
 	</section>
@@ -48,14 +56,15 @@ import { STUDIO } from '../data/studio';
 								<span class="media-zoom-hint">Zoom</span>
 							</button>
 						</div>
-						<span class="pill pill-accent" style="margin-bottom: 10px;"
-							>Developer Tool &amp; Relay</span
-						>
+						<span class="pill pill-dev" style="margin-bottom: 10px;">
+							Dev Tool &amp; Relay
+						</span>
 						<h2>NEXV CLI &amp; Zero-Knowledge Cloud Relay</h2>
-						<p>
-							Local offline execution is always <strong>$0</strong>. Hosted cloud
-							relay plans scale per <code>project_id</code> history and storage
-							capacity:
+						<p
+							data-i18n-id="Eksekusi lokal selalu gratis $0. Paket relay cloud berbayar menyesuaikan riwayat dan kapasitas per project_id:"
+						>
+							Local offline execution is always $0. Hosted cloud relay plans scale
+							per project_id history and storage capacity:
 						</p>
 						<ul class="check-list">
 							<li>
@@ -73,7 +82,9 @@ import { STUDIO } from '../data/studio';
 								>
 									<polyline points="20 6 9 17 4 12"></polyline>
 								</svg>
-								<span>Local Offline &amp; Hosted Free Tier: $0</span>
+								<span data-i18n-id="CLI Offline & Hosted Free Tier: $0">
+									Local Offline &amp; Hosted Free Tier: $0
+								</span>
 							</li>
 							<li>
 								<svg
@@ -90,7 +101,9 @@ import { STUDIO } from '../data/studio';
 								>
 									<polyline points="20 6 9 17 4 12"></polyline>
 								</svg>
-								<span>Hosted Pro: $9 / month ($90 / year)</span>
+								<span data-i18n-id="Hosted Pro: $9 / bulan ($90 / tahun)">
+									Hosted Pro: $9 / month ($90 / year)
+								</span>
 							</li>
 							<li>
 								<svg
@@ -107,7 +120,9 @@ import { STUDIO } from '../data/studio';
 								>
 									<polyline points="20 6 9 17 4 12"></polyline>
 								</svg>
-								<span>Hosted Team: $29 / month ($290 / year)</span>
+								<span data-i18n-id="Hosted Team: $29 / bulan ($290 / tahun)">
+									Hosted Team: $29 / month ($290 / year)
+								</span>
 							</li>
 						</ul>
 					</div>
@@ -116,8 +131,11 @@ import { STUDIO } from '../data/studio';
 							class="btn btn-primary btn-sm"
 							href={STUDIO.nexvPricingUrl}
 							target="_blank"
-							rel="noopener noreferrer">Open NEXV Pricing &rarr;</a
+							rel="noopener noreferrer"
+							data-i18n-id="Buka Harga NEXV →"
 						>
+							Open NEXV Pricing &rarr;
+						</a>
 					</div>
 				</article>
 
@@ -146,9 +164,11 @@ import { STUDIO } from '../data/studio';
 								<span class="media-zoom-hint">Zoom</span>
 							</button>
 						</div>
-						<span class="pill" style="margin-bottom: 10px;">Web SaaS · EdTech</span>
+						<span class="pill pill-dev" style="margin-bottom: 10px;">Web SaaS · EdTech</span>
 						<h2>Asesmetra</h2>
-						<p>
+						<p
+							data-i18n-id="SaaS Computer-Assisted Testing (CAT) multi-tenant dengan paket Free, Starter, Pro, Team, dan Enterprise untuk sekolah, kampus, dan penyelenggara tryout."
+						>
 							Multi-tenant Computer-Assisted Testing (CBT) &amp; online assessment
 							SaaS with Free, Starter, Pro, Team, and Enterprise plans tailored to
 							schools, universities, and tryout organizers.
@@ -159,8 +179,11 @@ import { STUDIO } from '../data/studio';
 							class="btn btn-secondary btn-sm"
 							href="https://asesmetra.vercel.app/pricing"
 							target="_blank"
-							rel="noopener noreferrer">Open Asesmetra Pricing &rarr;</a
+							rel="noopener noreferrer"
+							data-i18n-id="Buka Harga Asesmetra →"
 						>
+							Open Asesmetra Pricing &rarr;
+						</a>
 					</div>
 				</article>
 
@@ -189,11 +212,13 @@ import { STUDIO } from '../data/studio';
 								<span class="media-zoom-hint">Zoom</span>
 							</button>
 						</div>
-						<span class="pill" style="margin-bottom: 10px;"
-							>Web SaaS · Digital Menu &amp; Ordering</span
-						>
+						<span class="pill pill-dev" style="margin-bottom: 10px;">
+							Web SaaS · Hospitality
+						</span>
 						<h2>Kualivo</h2>
-						<p>
+						<p
+							data-i18n-id="SaaS menu digital QR dan pemesanan dine-in / take-away dengan paket Free, Starter, Pro, Business, dan Enterprise per cabang."
+						>
 							QR digital menu and dine-in / take-away ordering SaaS with dedicated
 							Free, Starter, Pro, Business, and Enterprise outlet tiers.
 						</p>
@@ -203,8 +228,11 @@ import { STUDIO } from '../data/studio';
 							class="btn btn-secondary btn-sm"
 							href="https://kualivo.vercel.app/#pricing"
 							target="_blank"
-							rel="noopener noreferrer">Open Kualivo Pricing &rarr;</a
+							rel="noopener noreferrer"
+							data-i18n-id="Buka Harga Kualivo →"
 						>
+							Open Kualivo Pricing &rarr;
+						</a>
 					</div>
 				</article>
 
@@ -212,21 +240,25 @@ import { STUDIO } from '../data/studio';
 					<div>
 						<div class="icon-cluster" aria-hidden="true">
 							<img src="/images/apps/blockpulse-icon.webp" alt="" width="42" height="42" loading="lazy" />
-							<img src="/images/apps/focusbloom-icon.webp" alt="" width="42" height="42" loading="lazy" />
+							<img src="/images/apps/formready-icon.webp" alt="" width="42" height="42" loading="lazy" />
+							<img src="/images/apps/learnin-icon.webp" alt="" width="42" height="42" loading="lazy" />
+							<img src="/images/apps/patungin-icon.webp" alt="" width="42" height="42" loading="lazy" />
 							<img src="/images/apps/mergedrop-icon.webp" alt="" width="42" height="42" loading="lazy" />
-							<img src="/images/apps/gridstreak-icon.webp" alt="" width="42" height="42" loading="lazy" />
-							<img src="/images/apps/prismsort-icon.webp" alt="" width="42" height="42" loading="lazy" />
-							<img src="/images/apps/spywave-icon.webp" alt="" width="42" height="42" loading="lazy" />
+							<img src="/images/apps/focusbloom-icon.webp" alt="" width="42" height="42" loading="lazy" />
 						</div>
-						<span class="pill pill-neutral" style="margin-bottom: 10px;"
-							>Mobile Apps &amp; Games</span
+						<span class="pill pill-app" style="margin-bottom: 10px;">
+							Games · Apps · Learn
+						</span>
+						<h2 data-i18n-id="Aplikasi & Game Google Play dan App Store">
+							Google Play &amp; Apple App Store Titles
+						</h2>
+						<p
+							data-i18n-id="Semua 17 aplikasi utilitas, game puzzle, dan Learnin gratis diunduh — didukung iklan non-intrusif dan pembelian opsional (mis. Hapus Iklan $3.99 sekali bayar atau Pro $1.99/bln) yang tertera resmi di App Store & Google Play sebelum bayar."
 						>
-						<h2>Google Play &amp; Apple App Store Titles</h2>
-						<p>
-							All 10 utility apps and puzzle games are free to download, with
-							optional in-app purchases (e.g., Remove Ads $3.99 one-time or Pro
-							$1.99/mo) displayed natively inside Apple App Store and Google Play
-							before checkout.
+							All 17 utility apps, puzzle games, and Learnin are free to download,
+							supported by non-intrusive ads and optional in-app purchases (e.g.,
+							Remove Ads $3.99 one-time or Pro $1.99/mo) displayed natively inside
+							Apple App Store and Google Play before checkout.
 						</p>
 					</div>
 					<div class="card-actions">
@@ -247,9 +279,14 @@ import { STUDIO } from '../data/studio';
 			</div>
 
 			<article class="card reveal" style="margin-top: 28px;">
-				<h3>Billing Model &amp; Refund Guarantee</h3>
-				<p style="margin-bottom: 8px;">
-					All direct web subscriptions sold through {STUDIO.name} grant software
+				<h3 data-i18n-id="Model Tagihan & Jaminan Refund">
+					Billing Model &amp; Refund Guarantee
+				</h3>
+				<p
+					style="margin-bottom: 8px;"
+					data-i18n-id="Seluruh langganan web langsung yang dijual melalui RizzDev Studio memberikan akses penuh ke perangkat lunak dan layanan cloud kami sendiri. Pembayaran masuk langsung ke akun studio kami — kami tidak menahan dana pihak ketiga."
+				>
+					All direct web subscriptions sold through RizzDev Studio grant software
 					access to our own developer tools and SaaS platforms. Payments settle
 					directly to us — we never escrow user balances, transmit funds to
 					third parties, or process unrelated marketplace payouts.

@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#4F46E5" />
-      <stop offset="100%" stop-color="#059669" />
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)" />
-  <text x="32" y="40" text-anchor="middle" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700">RD</text>
+  <rect width="64" height="64" rx="14" fill="#0B0F1E" />
+  <rect x="12" y="7" width="10" height="50" fill="#5B5CF6" />
+  <rect x="22" y="7" width="20" height="10" fill="#5B5CF6" />
+  <rect x="42" y="17" width="10" height="10" fill="#5B5CF6" />
+  <rect x="22" y="27" width="20" height="10" fill="#5B5CF6" />
+  <rect x="32" y="37" width="10" height="10" fill="#5B5CF6" />
+  <rect x="42" y="47" width="10" height="10" fill="#FFB020" />
 </svg>

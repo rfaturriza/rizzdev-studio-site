@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" fill="none">
+  <rect x="1" y="1" width="126" height="126" rx="28" stroke="#0B0F1E" stroke-width="2.5" />
+  <rect x="26" y="16" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="46" y="16" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="66" y="16" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="26" y="36" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="86" y="36" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="26" y="56" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="46" y="56" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="66" y="56" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="26" y="76" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="66" y="76" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="26" y="96" width="16" height="16" rx="3.5" fill="#0B0F1E" />
+  <rect x="86" y="96" width="16" height="16" rx="3.5" fill="#0B0F1E" opacity="0.55" />
+  <text x="160" y="66" fill="#0B0F1E" font-family="'Space Grotesk', 'Inter', system-ui, sans-serif" font-size="54" font-weight="700" letter-spacing="-1.2">RizzDev</text>
+  <text x="163" y="102" fill="#0B0F1E" opacity="0.72" font-family="'Space Grotesk', 'Plus Jakarta Sans', system-ui, sans-serif" font-size="21" font-weight="700" letter-spacing="8">STUDIO</text>
+</svg>

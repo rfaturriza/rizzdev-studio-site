@@ -1,0 +1,479 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRAND_COLORS, STUDIO } from '../data/studio';
+
+const logoDownloads = [
+	{
+		title: 'Primary Horizontal Lockup',
+		titleId: 'Lockup Horizontal Primer',
+		file: '/brand/logo-primary.svg',
+		downloadName: 'rizzdev-studio-logo-primary.svg',
+		stage: 'dark',
+		note: 'Minimum width 96px (25mm). Dark-first Surface Ink frame.',
+		noteId: 'Lebar minimum 96px (25mm). Latar gelap Ink.',
+	},
+	{
+		title: 'Block-R Tile Icon',
+		titleId: 'Ikon Tile Block-R',
+		file: '/brand/logo-icon.svg',
+		downloadName: 'rizzdev-studio-logo-icon.svg',
+		stage: 'dark',
+		note: '4x5 grid inside Ink Raised #151B31 tile. Clear space 1U.',
+		noteId: 'Grid 4x5 dalam tile Ink Raised #151B31. Clear space 1U.',
+	},
+	{
+		title: 'Instagram Avatar Badge',
+		titleId: 'Avatar Lingkaran Instagram',
+		file: '/brand/avatar-ig.svg',
+		downloadName: 'rizzdev-studio-avatar-ig.svg',
+		stage: 'dark',
+		note: 'Block-R centered in 56% safe diameter with Indigo ring.',
+		noteId: 'Block-R di zona aman 56% diameter dengan ring Rizz Indigo.',
+	},
+	{
+		title: 'Monochrome Light',
+		titleId: 'Monokrom Terang',
+		file: '/brand/logo-mono-light.svg',
+		downloadName: 'rizzdev-studio-logo-mono-light.svg',
+		stage: 'dark',
+		note: 'For dark photography or busy moody overlays.',
+		noteId: 'Untuk foto gelap atau overlay ramai bernuansa gelap.',
+	},
+	{
+		title: 'Monochrome Dark',
+		titleId: 'Monokrom Gelap',
+		file: '/brand/logo-mono-dark.svg',
+		downloadName: 'rizzdev-studio-logo-mono-dark.svg',
+		stage: 'light',
+		note: 'For Paper light surfaces, docs, and single-ink print.',
+		noteId: 'Untuk latar Paper terang, dokumen, dan cetak satu warna.',
+	},
+	{
+		title: 'Gapless Favicon (< 24px)',
+		titleId: 'Favicon Gapless (< 24px)',
+		file: '/favicon.svg',
+		downloadName: 'rizzdev-studio-favicon.svg',
+		stage: 'light',
+		note: 'Zero gap & zero inner radius so 16px tabs stay sharp.',
+		noteId: 'Gap 0 dan radius 0 supaya tetap tajam di tab 16px.',
+	},
+];
+
+const contrastPairs = [
+	{ pair: 'Mist (#E8EAF6) on Ink (#0B0F1E)', ratio: '15.9:1', grade: 'AAA', usage: 'Primary dark-mode body & headings' },
+	{ pair: 'Indigo Soft (#9395FF) on Ink (#0B0F1E)', ratio: '7.3:1', grade: 'AAA', usage: 'Indigo links & accents on dark surfaces' },
+	{ pair: 'Rizz Indigo (#5B5CF6) on Ink (#0B0F1E)', ratio: '3.9:1', grade: 'Large / UI', usage: 'Large graphics, tiles & focus strokes only' },
+	{ pair: 'White (#FFFFFF) on Rizz Indigo (#5B5CF6)', ratio: '4.9:1', grade: 'AA', usage: 'Primary buttons & active filter chips' },
+	{ pair: 'Ink (#0B0F1E) on Paper (#F6F5FF)', ratio: '17.6:1', grade: 'AAA', usage: 'Light-mode Paper body & headings' },
+	{ pair: 'Ink (#0B0F1E) on Spark Amber (#FFB020)', ratio: '10.4:1', grade: 'AAA', usage: 'Single hero Spark CTA text' },
+];
+---
+
+<BaseLayout
+	title="Brand Kit — RizzDev Studio"
+	description="Official RizzDev Studio visual identity system: downloadable Block-R SVG logos, clickable Ink/Indigo/Amber/Cyan HEX swatches, Space Grotesk & Plus Jakarta Sans typography, and studio voice."
+	canonicalPath="/brand"
+>
+	<section class="page-hero">
+		<div class="container">
+			<span class="pill pill-accent">BRAND KIT · V1.0</span>
+			<h1 style="margin-top: 14px;" data-i18n-id="Sistem Identitas RizzDev Studio">
+				RizzDev Studio Brand Kit
+			</h1>
+			<p
+				class="lead"
+				style="max-width: 740px;"
+				data-i18n-id="Panduan resmi logo Block-R, palet warna Ink & Indigo dengan satu aksen Spark Amber, tipografi Space Grotesk, serta gaya bahasa RizzDev Studio."
+			>
+				Single source of truth for our Block-R logo system, dark-first Ink
+				palette, single Spark Amber rule, typography scale, and studio voice.
+			</p>
+			<div class="hero-cta-row" style="margin-bottom: 0;">
+				<a
+					class="btn btn-spark btn-sm"
+					href="/brand/logo-primary.svg"
+					download="rizzdev-studio-logo-primary.svg"
+					data-i18n-id="Unduh Lockup SVG"
+				>
+					Download Primary SVG
+				</a>
+				<a class="btn btn-secondary btn-sm" href="#logos" data-i18n-id="Logo">
+					Logos
+				</a>
+				<a class="btn btn-secondary btn-sm" href="#colors" data-i18n-id="Warna">
+					Colors
+				</a>
+				<a class="btn btn-secondary btn-sm" href="#typography" data-i18n-id="Tipografi">
+					Typography
+				</a>
+				<a class="btn btn-secondary btn-sm" href="#voice" data-i18n-id="Voice & Nada">
+					Voice
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Logos Section -->
+	<section id="logos" class="section">
+		<div class="container">
+			<div class="section-header">
+				<span class="section-kicker">01 · LOGO SYSTEM</span>
+				<h2 data-i18n-id="Block-R Mark & Lockup">Block-R Mark &amp; Lockup</h2>
+				<p
+					data-i18n-id="Dibangun dari grid 4x5 kotak membulat agar menyatu dengan dunia game puzzle sekaligus kode pixel, dan tetap terbaca hingga ukuran 16px."
+				>
+					Built from a 4x5 rounded-block grid bridging puzzle tiles and crisp code
+					pixels — readable down to 16px favicons via the gapless variant.
+				</p>
+			</div>
+
+			<div class="grid-3">
+				{
+					logoDownloads.map((item) => (
+						<article class="card product-card reveal">
+							<div>
+								<div
+									class={
+										item.stage === 'dark'
+											? 'logo-stage logo-stage--dark'
+											: 'logo-stage logo-stage--light'
+									}
+								>
+									<img src={item.file} alt={item.title} loading="lazy" />
+								</div>
+								<h3 style="font-size: 1.08rem;" data-i18n-id={item.titleId}>
+									{item.title}
+								</h3>
+								<p
+									style="font-size: 0.88rem; margin-bottom: 0;"
+									data-i18n-id={item.noteId}
+								>
+									{item.note}
+								</p>
+							</div>
+							<div class="card-actions">
+								<a
+									class="btn btn-secondary btn-sm"
+									href={item.file}
+									download={item.downloadName}
+									data-i18n-id="Unduh SVG"
+								>
+									Download SVG
+								</a>
+							</div>
+						</article>
+					))
+				}
+			</div>
+
+			<div class="grid-2" style="margin-top: 24px;">
+				<article class="card reveal">
+					<span class="pill pill-accent" style="margin-bottom: 10px;">Do</span>
+					<ul class="check-list">
+						<li>
+							<svg
+								class="check-icon"
+								width="15"
+								height="15"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								aria-hidden="true"
+							>
+								<polyline points="20 6 9 17 4 12"></polyline>
+							</svg>
+							<span data-i18n-id="Beri clear space 1U (seperempat lebar tile) di semua sisi">
+								Maintain 1U clear space (one-quarter tile width) on all four sides
+							</span>
+						</li>
+						<li>
+							<svg
+								class="check-icon"
+								width="15"
+								height="15"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								aria-hidden="true"
+							>
+								<polyline points="20 6 9 17 4 12"></polyline>
+							</svg>
+							<span data-i18n-id="Gunakan versi gapless untuk ukuran ikon di bawah 24px">
+								Use the gapless Block-R variant whenever rendered below 24px
+							</span>
+						</li>
+						<li>
+							<svg
+								class="check-icon"
+								width="15"
+								height="15"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								aria-hidden="true"
+							>
+								<polyline points="20 6 9 17 4 12"></polyline>
+							</svg>
+							<span data-i18n-id="Pakai varian monokrom di latar foto ramai atau cetak satu warna">
+								Use Monochrome Light/Dark on busy photos or single-color print
+							</span>
+						</li>
+					</ul>
+				</article>
+
+				<article class="card reveal">
+					<span class="pill pill-neutral" style="margin-bottom: 10px;">Don’t</span>
+					<ul class="check-list">
+						<li>
+							<svg
+								class="check-icon"
+								width="15"
+								height="15"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								aria-hidden="true"
+							>
+								<line x1="18" y1="6" x2="6" y2="18"></line>
+								<line x1="6" y1="6" x2="18" y2="18"></line>
+							</svg>
+							<span data-i18n-id="Jangan menambah kotak Amber kedua atau mengubah warna blok">
+								Never add a second Spark Amber block or recolor the R geometry
+							</span>
+						</li>
+						<li>
+							<svg
+								class="check-icon"
+								width="15"
+								height="15"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								aria-hidden="true"
+							>
+								<line x1="18" y1="6" x2="6" y2="18"></line>
+								<line x1="6" y1="6" x2="18" y2="18"></line>
+							</svg>
+							<span data-i18n-id="Jangan beri efek glow, bayangan, outline tambahan, atau gradasi">
+								Never apply outer glow, drop shadows, strokes, or gradients to the mark
+							</span>
+						</li>
+						<li>
+							<svg
+								class="check-icon"
+								width="15"
+								height="15"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2.5"
+								aria-hidden="true"
+							>
+								<line x1="18" y1="6" x2="6" y2="18"></line>
+								<line x1="6" y1="6" x2="18" y2="18"></line>
+							</svg>
+							<span data-i18n-id="Jangan menulis terpisah 'Rizz Dev.' — selalu tulis RizzDev Studio">
+								Never stretch, rotate, or misspell as "Rizz Dev." — always RizzDev Studio
+							</span>
+						</li>
+					</ul>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- Colors Section -->
+	<section id="colors" class="section" style="padding-top: 12px;">
+		<div class="container">
+			<div class="section-header">
+				<span class="section-kicker">02 · COLOR SYSTEM</span>
+				<h2 data-i18n-id="Palet Warna & Rasio 60/30/10">
+					Color Palette &amp; 60/30/10 Ratio
+				</h2>
+				<p
+					data-i18n-id="Klik kartu swatch untuk menyalin kode HEX. Spark Amber hanya dipakai maksimal satu titik fokus per layout dan dilarang jadi latar belakang."
+				>
+					Click any swatch to copy its HEX code. Keep Spark Amber strictly to one
+					focal spark per layout — never use it as a large surface background.
+				</p>
+			</div>
+
+			<div class="ratio-bar" style="margin-bottom: 24px;" aria-label="Brand color ratio 60 30 10">
+				<div class="ratio-seg" style="width: 60%; background: #0B0F1E; color: #E8EAF6;">
+					60% Surface · Ink / Paper
+				</div>
+				<div class="ratio-seg" style="width: 30%; background: #5B5CF6; color: #FFFFFF;">
+					30% Indigo + Mist
+				</div>
+				<div class="ratio-seg" style="width: 10%; background: #FFB020; color: #0B0F1E;">
+					10% Spark
+				</div>
+			</div>
+
+			<div class="swatch-grid" style="margin-bottom: 28px;">
+				{
+					BRAND_COLORS.map((c) => (
+						<button
+							class="swatch-btn reveal"
+							type="button"
+							data-copy-value={c.hex}
+							aria-label={`Copy ${c.name} HEX color ${c.hex}`}
+						>
+							<span
+								class="swatch-fill"
+								style={`background: ${c.hex}; color: ${c.lightText ? '#E8EAF6' : '#0B0F1E'};`}
+							>
+								<span>{c.hex}</span>
+								<span data-copy-status>Copy HEX</span>
+							</span>
+							<span class="swatch-body">
+								<strong style="font-family: var(--font-display); font-size: 1rem;">
+									{c.name}
+								</strong>
+								<span style="font-size: 0.82rem; color: var(--text-muted);" data-i18n-id={c.roleId}>
+									{c.role}
+								</span>
+								<span style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted);">
+									RGB {c.rgb} · Pantone {c.pantone}
+								</span>
+							</span>
+						</button>
+					))
+				}
+			</div>
+
+			<div class="table-wrap reveal">
+				<table>
+					<thead>
+						<tr>
+							<th>Contrast Pair</th>
+							<th>Ratio</th>
+							<th>WCAG</th>
+							<th>Usage Guidance</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							contrastPairs.map((row) => (
+								<tr>
+									<td>
+										<strong>{row.pair}</strong>
+									</td>
+									<td style="font-family: var(--font-mono);">{row.ratio}</td>
+									<td style="font-family: var(--font-mono);">{row.grade}</td>
+									<td>{row.usage}</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<!-- Typography Section -->
+	<section id="typography" class="section" style="padding-top: 12px;">
+		<div class="container">
+			<div class="section-header">
+				<span class="section-kicker">03 · TYPOGRAPHY</span>
+				<h2 data-i18n-id="Skala Tipografi Studio">Typography System</h2>
+				<p
+					data-i18n-id="Space Grotesk untuk judul poster dan lockup, Plus Jakarta Sans untuk body yang nyaman dibaca di layar HP, dan JetBrains Mono untuk versi dan kode paket."
+				>
+					Space Grotesk handles crisp display headings and lockups, Plus Jakarta
+					Sans delivers clean mobile readability, and JetBrains Mono anchors
+					versions, counters, and package identifiers.
+				</p>
+			</div>
+
+			<div class="type-specimen">
+				<article class="card reveal">
+					<span class="pill pill-game" style="margin-bottom: 10px;">
+						Display · Space Grotesk 700 / 600
+					</span>
+					<p
+						style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 700; letter-spacing: -0.02em; color: var(--text); margin-bottom: 8px; line-height: 1.05;"
+						data-i18n-id={STUDIO.taglineId}
+					>
+						{STUDIO.taglineEn}
+					</p>
+					<p style="margin: 0; font-size: 0.88rem; font-family: var(--font-mono);">
+						Fallback: Inter, Segoe UI, system-ui
+					</p>
+				</article>
+
+				<article class="card reveal">
+					<span class="pill pill-app" style="margin-bottom: 10px;">
+						Body · Plus Jakarta Sans 400 / 500 / 700
+					</span>
+					<p
+						style="font-size: 1.06rem; color: var(--text); max-width: 68ch; margin-bottom: 8px;"
+						data-i18n-id="Plus Jakarta Sans nyaman dibaca di layar kecil dan akrab untuk pembaca Indonesia maupun global. Kalimatnya langsung, jelas, dan nggak bertele-tele."
+					>
+						Plus Jakarta Sans reads comfortably on compact phone viewports and high-DPI
+						desktop screens alike — direct, warm, and crisp without corporate stiffness.
+					</p>
+					<p style="margin: 0; font-size: 0.88rem; font-family: var(--font-mono);">
+						Labels: 12px Bold · Uppercase · +8% tracking
+					</p>
+				</article>
+
+				<article class="card reveal">
+					<span class="pill pill-dev" style="margin-bottom: 10px;">
+						Mono · JetBrains Mono 400 / 500 / 600
+					</span>
+					<p
+						style="font-family: var(--font-mono); font-size: 0.96rem; color: var(--accent); margin-bottom: 6px;"
+					>
+						v1.2.1 &middot; 01/04 &middot; com.rizzdev.blockpulse &middot; id.rizzapps.formready
+					</p>
+					<p style="margin: 0; font-size: 0.88rem;">
+						Used for counters, semantic version stamps, Android/iOS bundle IDs, and CLI snippets.
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<!-- Voice Section -->
+	<section id="voice" class="section" style="padding-top: 12px;">
+		<div class="container">
+			<div class="section-header">
+				<span class="section-kicker">04 · VOICE &amp; TONE</span>
+				<h2 data-i18n-id="Karakter Suara Studio">Studio Voice &amp; Principles</h2>
+			</div>
+
+			<div class="grid-4">
+				<article class="card reveal">
+					<h3>Rapi</h3>
+					<p style="margin: 0;" data-i18n-id="Konsisten, detail sampai piksel, grid jelas — bukan kaku atau dingin.">
+						Consistent down to the pixel, clear layout grids — structured without feeling stiff.
+					</p>
+				</article>
+				<article class="card reveal">
+					<h3>Ringan</h3>
+					<p style="margin: 0;" data-i18n-id="Cepat dibuka, hemat tap dan RAM — bukan minimalis yang terasa hambar.">
+						Fast to open, low tap friction and memory footprint — minimal without feeling empty.
+					</p>
+				</article>
+				<article class="card reveal">
+					<h3>Playful</h3>
+					<p style="margin: 0;" data-i18n-id="Jenaka cerdas dengan game-feel terasa — satu kejutan secukupnya per halaman.">
+						Tactile game-feel and subtle wit — one focused punchline instead of noisy spam.
+					</p>
+				</article>
+				<article class="card reveal">
+					<h3>Jujur</h3>
+					<p style="margin: 0;" data-i18n-id="Transparan soal update, bug, harga, dan iklan (pakai 'tanpa distraksi', bukan overclaim 'bebas iklan').">
+						Honest about bugs, pricing, and AdMob ads (say "distraction-free", never overclaim).
+					</p>
+				</article>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

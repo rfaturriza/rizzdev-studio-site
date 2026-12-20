@@ -5,15 +5,23 @@ import { STUDIO } from '../data/studio';
 
 <BaseLayout
 	title="Contact & Business Details — RizzDev Studio"
-	description="Contact RizzDev Studio (operated by Rizky Faturriza, Indonesia) for customer support, NEXV Pro/Team activation, billing, refunds, and security inquiries."
+	description="Contact RizzDev Studio (operated by Rizky Faturriza, Jakarta, Indonesia) for customer support, NEXV Pro/Team activation, billing, refunds, and security inquiries."
 	canonicalPath="/contact"
 >
 	<section class="page-hero">
 		<div class="container">
-			<span class="pill">Customer Support &amp; Business Information</span>
-			<h1 style="margin-top: 14px;">Contact {STUDIO.name}</h1>
-			<p class="lead" style="max-width: 720px;">
-				Direct communication with {STUDIO.operator} for technical support,
+			<span class="pill pill-accent" data-i18n-id="DUKUNGAN PELANGGAN & PROFIL BISNIS">
+				Customer Support &amp; Business Information
+			</span>
+			<h1 style="margin-top: 14px;" data-i18n-id="Kontak RizzDev Studio">
+				Contact {STUDIO.name}
+			</h1>
+			<p
+				class="lead"
+				style="max-width: 720px;"
+				data-i18n-id="Hubungi langsung Rizky Faturriza untuk dukungan teknis aplikasi & game, tagihan langganan SaaS, permintaan refund 14 hari, atau laporan bug."
+			>
+				Direct communication with Rizky Faturriza for app &amp; technical support,
 				subscription billing, 14-day refund requests, and partnership inquiries.
 			</p>
 		</div>
@@ -23,13 +31,17 @@ import { STUDIO } from '../data/studio';
 		<div class="container">
 			<div class="grid-2">
 				<article class="card reveal">
-					<span class="section-kicker">Direct Support &amp; Billing</span>
-					<h2>Email &amp; Response SLA</h2>
-					<p>
+					<span class="section-kicker" data-i18n-id="DUKUNGAN & TAGIHAN LANGSUNG">
+						Direct Support &amp; Billing
+					</span>
+					<h2 data-i18n-id="Email & Waktu Respon">Email &amp; Response SLA</h2>
+					<p
+						data-i18n-id="Semua bantuan produk, pertanyaan invoice, permintaan refund, dan kendala aplikasi langsung ditangani melalui email resmi studio:"
+					>
 						All product support, refund requests, invoice questions, and NEXV
 						Cloud Relay Pro/Team plan onboarding go directly to:
 					</p>
-					<p style="font-size: 1.15rem; font-weight: 800; margin-bottom: 18px;">
+					<p style="font-size: 1.15rem; font-weight: 700; margin-bottom: 18px;">
 						<a href={`mailto:${STUDIO.email}`}>{STUDIO.email}</a>
 					</p>
 					<ul class="check-list" style="margin-bottom: 20px;">
@@ -48,7 +60,9 @@ import { STUDIO } from '../data/studio';
 							>
 								<polyline points="20 6 9 17 4 12"></polyline>
 							</svg>
-							<span>Typical response window: 1–2 business days (WIB / UTC+7)</span>
+							<span data-i18n-id="Rata-rata respon: 1-2 hari kerja (WIB / UTC+7)">
+								Typical response window: 1–2 business days (WIB / UTC+7)
+							</span>
 						</li>
 						<li>
 							<svg
@@ -65,7 +79,9 @@ import { STUDIO } from '../data/studio';
 							>
 								<polyline points="20 6 9 17 4 12"></polyline>
 							</svg>
-							<span>Refund requests processed within 14 calendar days</span>
+							<span data-i18n-id="Permintaan refund diproses dalam jendela 14 hari kalender">
+								Refund requests processed within 14 calendar days
+							</span>
 						</li>
 						<li>
 							<svg
@@ -82,17 +98,25 @@ import { STUDIO } from '../data/studio';
 							>
 								<polyline points="20 6 9 17 4 12"></polyline>
 							</svg>
-							<span>Responsible security disclosures prioritized immediately</span>
+							<span data-i18n-id="Laporan kerentanan keamanan dan bug diprioritaskan hari itu juga">
+								Bug reports and responsible security disclosures handled promptly
+							</span>
 						</li>
 					</ul>
-					<a class="btn btn-primary btn-sm" href={`mailto:${STUDIO.email}`}
-						>Send Email to {STUDIO.email}</a
+					<a
+						class="btn btn-spark btn-sm"
+						href={`mailto:${STUDIO.email}`}
+						data-i18n-id={`Kirim Email ke ${STUDIO.email}`}
 					>
+						Send Email to {STUDIO.email}
+					</a>
 				</article>
 
 				<article class="card reveal">
-					<span class="section-kicker">Verified Merchant Details</span>
-					<h2>Studio Profile</h2>
+					<span class="section-kicker" data-i18n-id="IDENTITAS MERCHANT TERVERIFIKASI">
+						Verified Merchant Details
+					</span>
+					<h2 data-i18n-id="Profil Studio">Studio Profile</h2>
 					<div class="table-wrap" style="margin-bottom: 18px;">
 						<table>
 							<tbody>
@@ -105,8 +129,8 @@ import { STUDIO } from '../data/studio';
 									<td>{STUDIO.operator} (Sole Proprietor / Indie Studio)</td>
 								</tr>
 								<tr>
-									<th>Country</th>
-									<td>Indonesia</td>
+									<th>Location</th>
+									<td>{STUDIO.location}</td>
 								</tr>
 								<tr>
 									<th>Primary Domain</th>
@@ -126,6 +150,12 @@ import { STUDIO } from '../data/studio';
 					<div class="card-actions" style="border-top: 0; padding-top: 0;">
 						<a
 							class="btn btn-secondary btn-sm"
+							href={STUDIO.instagramUrl}
+							target="_blank"
+							rel="noopener noreferrer">Instagram {STUDIO.instagramHandle}</a
+						>
+						<a
+							class="btn btn-secondary btn-sm"
 							href={STUDIO.githubUrl}
 							target="_blank"
 							rel="noopener noreferrer">GitHub</a
@@ -142,6 +172,7 @@ import { STUDIO } from '../data/studio';
 							target="_blank"
 							rel="noopener noreferrer">App Store</a
 						>
+						<a class="btn btn-ghost btn-sm" href="/brand">Brand Kit</a>
 					</div>
 				</article>
 			</div>

@@ -1,4 +1,5 @@
 ---
+import BrandMark from '../components/BrandMark.astro';
 import { STUDIO } from '../data/studio';
 import '../styles/global.css';
 
@@ -12,22 +13,29 @@ const { title, description, canonicalPath = '/' } = Astro.props;
 const canonicalUrl = new URL(canonicalPath, STUDIO.domain).toString();
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 
-const navItems: Array<{ href: string; label: string; external?: boolean }> = [
-	{ href: '/', label: 'Studio & Portfolio' },
-	{ href: STUDIO.nexvDocsUrl, label: 'NEXV CLI', external: true },
-	{ href: '/pricing', label: 'Pricing' },
-	{ href: '/contact', label: 'Contact' },
+const navItems: Array<{
+	href: string;
+	label: string;
+	labelId: string;
+	external?: boolean;
+}> = [
+	{ href: '/#catalog', label: 'Apps & Games', labelId: 'App & Game' },
+	{ href: '/#dev-web', label: 'Dev & Web', labelId: 'Dev & Web' },
+	{ href: '/pricing', label: 'Pricing', labelId: 'Harga' },
+	{ href: '/brand', label: 'Brand Kit', labelId: 'Brand Kit' },
+	{ href: '/contact', label: 'Contact', labelId: 'Kontak' },
 ];
 ---
 
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="author" content={`${STUDIO.operator} — ${STUDIO.name}`} />
+		<meta name="theme-color" content="#0B0F1E" />
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
@@ -48,26 +56,23 @@ const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
 			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+			href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
 		/>
 
 		<script is:inline>
 			(function () {
 				var root = document.documentElement;
-				var saved = null;
+				var savedTheme = null;
+				var savedLang = null;
 				try {
-					saved = localStorage.getItem('rizzdev-theme');
+					savedTheme = localStorage.getItem('rizzdev-theme');
+					savedLang = localStorage.getItem('rizzdev-lang');
 				} catch (e) {}
-				var prefersDark =
-					window.matchMedia &&
-					window.matchMedia('(prefers-color-scheme: dark)').matches;
-				var theme =
-					saved === 'light' || saved === 'dark'
-						? saved
-						: prefersDark
-							? 'dark'
-							: 'light';
+				var theme = savedTheme === 'light' ? 'light' : 'dark';
+				var lang = savedLang === 'id' ? 'id' : 'en';
 				root.setAttribute('data-theme', theme);
+				root.setAttribute('data-lang', lang);
+				root.lang = lang;
 				var reduced =
 					window.matchMedia &&
 					window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -78,22 +83,25 @@ const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 		</script>
 	</head>
 	<body>
-		<a class="skip-link" href="#main-content">Skip to content</a>
+		<a class="skip-link" href="#main-content" data-i18n-id="Lewati ke konten"
+			>Skip to content</a
+		>
 
 		<header class="site-header">
 			<div class="container nav-inner">
 				<a class="brand-link" href="/" aria-label="RizzDev Studio Home">
-					<span class="brand-mark" aria-hidden="true">RD</span>
-					<span>RizzDev Studio</span>
+					<BrandMark variant="lockup" size={38} />
 				</a>
 
 				<nav class="nav-links" aria-label="Primary Navigation">
 					{
 						navItems.map((item) => {
+							const cleanHref = item.href.split('#')[0] || '/';
 							const active =
 								!item.external &&
-								(currentPath === item.href ||
-									(item.href !== '/' && currentPath.startsWith(item.href)));
+								!item.href.includes('#') &&
+								(currentPath === cleanHref ||
+									(cleanHref !== '/' && currentPath.startsWith(cleanHref)));
 							return (
 								<a
 									class="nav-link"
@@ -101,22 +109,34 @@ const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 									target={item.external ? '_blank' : undefined}
 									rel={item.external ? 'noopener noreferrer' : undefined}
 									aria-current={active ? 'page' : undefined}
+									data-i18n-id={item.labelId}
 								>
 									{item.label}
 								</a>
 							);
 						})
 					}
-					<a class="nav-link" href="/#about">About Founder</a>
 				</nav>
 
 				<div class="nav-actions">
 					<button
+						id="lang-toggle"
+						class="lang-toggle"
+						type="button"
+						data-active-lang="en"
+						aria-label="Switch language between English and Indonesian"
+						title="Switch language (EN / ID)"
+					>
+						<span class="lang-seg lang-seg--en">EN</span>
+						<span class="lang-seg lang-seg--id">ID</span>
+					</button>
+
+					<button
 						id="theme-toggle"
 						class="icon-btn"
 						type="button"
-						aria-label="Toggle dark and light theme"
-						title="Switch theme"
+						aria-label="Toggle Ink dark and Paper light theme"
+						title="Switch Ink Dark / Paper Light theme"
 					>
 						<svg
 							class="icon-sun"
@@ -187,12 +207,13 @@ const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 							href={item.href}
 							target={item.external ? '_blank' : undefined}
 							rel={item.external ? 'noopener noreferrer' : undefined}
+							data-i18n-id={item.labelId}
 						>
 							{item.label}
 						</a>
 					))
 				}
-				<a href="/#about">About Founder</a>
+				<a href="/#about" data-i18n-id="Tentang Studio">About Studio</a>
 				<a href="/terms">Terms of Service</a>
 				<a href="/privacy">Privacy Policy</a>
 				<a href="/refund">Refund Policy</a>
@@ -253,14 +274,15 @@ const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 			<div class="container">
 				<div class="footer-grid">
 					<div>
-						<a class="brand-link" href="/" aria-label="RizzDev Studio">
-							<span class="brand-mark" aria-hidden="true">RD</span>
-							<span>{STUDIO.name}</span>
+						<a class="brand-link" href="/" aria-label="RizzDev Studio Home">
+							<BrandMark variant="lockup" size={36} />
 						</a>
-						<p style="margin-top: 12px; max-width: 340px;">
-							Independent software studio operated by {STUDIO.operator} in{' '}
-							{STUDIO.location}. Building developer tools, SaaS platforms, and
-							mobile apps &amp; games.
+						<p
+							style="margin-top: 14px; max-width: 340px;"
+							data-i18n-id="Indie studio app & game dari Jakarta, Indonesia. Dibuat oleh Rizky Faturriza — cepat dibuka, rapi dikerjakan, tanpa distraksi."
+						>
+							Indie app &amp; game studio from Jakarta, Indonesia. Crafted by Rizky
+							Faturriza — fast to open, sharply made, zero clutter.
 						</p>
 						<p style="font-size: 0.9rem;">
 							Support &amp; Billing:{' '}
@@ -269,7 +291,49 @@ const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 					</div>
 
 					<div>
-						<h3 class="footer-title">Products</h3>
+						<h3 class="footer-title" data-i18n-id="Studio & Toko App">
+							Studio &amp; Stores
+						</h3>
+						<ul class="footer-links">
+							<li>
+								<a
+									href={STUDIO.playStoreDevUrl}
+									target="_blank"
+									rel="noopener noreferrer">Google Play Store</a
+								>
+							</li>
+							<li>
+								<a
+									href={STUDIO.appStoreDevUrl}
+									target="_blank"
+									rel="noopener noreferrer">Apple App Store</a
+								>
+							</li>
+							<li>
+								<a
+									href={STUDIO.instagramUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									>Instagram ({STUDIO.instagramHandle})</a
+								>
+							</li>
+							<li>
+								<a
+									href={STUDIO.githubUrl}
+									target="_blank"
+									rel="noopener noreferrer">GitHub ({STUDIO.operator})</a
+								>
+							</li>
+							<li>
+								<a href="/brand" data-i18n-id="Brand Kit & Aset"
+									>Brand Kit &amp; Assets</a
+								>
+							</li>
+						</ul>
+					</div>
+
+					<div>
+						<h3 class="footer-title">Dev &amp; Web</h3>
 						<ul class="footer-links">
 							<li>
 								<a
@@ -299,48 +363,24 @@ const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 									rel="noopener noreferrer">Kualivo SaaS</a
 								>
 							</li>
-							<li><a href="/pricing">All Product Pricing</a></li>
-						</ul>
-					</div>
-
-					<div>
-						<h3 class="footer-title">Stores &amp; Code</h3>
-						<ul class="footer-links">
 							<li>
-								<a
-									href={STUDIO.playStoreDevUrl}
-									target="_blank"
-									rel="noopener noreferrer">Google Play Store</a
-								>
-							</li>
-							<li>
-								<a
-									href={STUDIO.appStoreDevUrl}
-									target="_blank"
-									rel="noopener noreferrer">Apple App Store</a
-								>
-							</li>
-							<li>
-								<a
-									href={STUDIO.githubUrl}
-									target="_blank"
-									rel="noopener noreferrer">GitHub ({STUDIO.operator})</a
-								>
-							</li>
-							<li>
-								<a
-									href={STUDIO.nexvDocsUrl}
-									target="_blank"
-									rel="noopener noreferrer">NEXV Web &amp; Docs</a
+								<a href="/pricing" data-i18n-id="Direktori Harga Produk"
+									>All Product Pricing</a
 								>
 							</li>
 						</ul>
 					</div>
 
 					<div>
-						<h3 class="footer-title">Legal &amp; Support</h3>
+						<h3 class="footer-title" data-i18n-id="Legal & Bantuan">
+							Legal &amp; Support
+						</h3>
 						<ul class="footer-links">
-							<li><a href="/contact">Contact &amp; Business Info</a></li>
+							<li>
+								<a href="/contact" data-i18n-id="Kontak & Profil Bisnis"
+									>Contact &amp; Business Info</a
+								>
+							</li>
 							<li><a href="/terms">Terms of Service</a></li>
 							<li><a href="/privacy">Privacy Policy</a></li>
 							<li><a href="/refund">Refund Policy (14 Days)</a></li>
@@ -352,7 +392,7 @@ const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 				<div class="footer-bottom">
 					<span>
 						&copy; {new Date().getFullYear()} {STUDIO.name} ({STUDIO.operator},{' '}
-						{STUDIO.location}). All rights reserved.
+						{STUDIO.location}). Small apps. Sharp craft.
 					</span>
 					<span>
 						Hosted on Cloudflare &middot; Zero-Knowledge Relay:{' '}
@@ -368,10 +408,43 @@ const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 
 		<script is:inline>
 			(function () {
+				var root = document.documentElement;
+				var langBtn = document.getElementById('lang-toggle');
+
+				function applyLang(lang) {
+					root.setAttribute('data-lang', lang);
+					root.lang = lang;
+					if (langBtn) {
+						langBtn.setAttribute('data-active-lang', lang);
+					}
+					document.querySelectorAll('[data-i18n-id]').forEach(function (el) {
+						if (typeof el.dataset.i18nEn === 'undefined') {
+							el.dataset.i18nEn = el.textContent || '';
+						}
+						var target = lang === 'id' ? el.getAttribute('data-i18n-id') : el.dataset.i18nEn;
+						if (target !== null) {
+							el.textContent = target;
+						}
+					});
+				}
+
+				var initialLang = root.getAttribute('data-lang') === 'id' ? 'id' : 'en';
+				applyLang(initialLang);
+
+				if (langBtn) {
+					langBtn.addEventListener('click', function () {
+						var next =
+							root.getAttribute('data-lang') === 'id' ? 'en' : 'id';
+						applyLang(next);
+						try {
+							localStorage.setItem('rizzdev-lang', next);
+						} catch (e) {}
+					});
+				}
+
 				var themeBtn = document.getElementById('theme-toggle');
 				if (themeBtn) {
 					themeBtn.addEventListener('click', function () {
-						var root = document.documentElement;
 						var next =
 							root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
 						root.setAttribute('data-theme', next);
@@ -409,6 +482,25 @@ const navItems: Array<{ href: string; label: string; external?: boolean }> = [
 								setTimeout(function () {
 									btn.textContent = orig;
 								}, 1400);
+							});
+						}
+					});
+				});
+
+				document.querySelectorAll('[data-copy-value]').forEach(function (btn) {
+					btn.addEventListener('click', function () {
+						var val = btn.getAttribute('data-copy-value');
+						if (!val) return;
+						var badge = btn.querySelector('[data-copy-status]');
+						if (navigator.clipboard && navigator.clipboard.writeText) {
+							navigator.clipboard.writeText(val).then(function () {
+								if (badge) {
+									var orig = badge.textContent;
+									badge.textContent = 'Copied!';
+									setTimeout(function () {
+										badge.textContent = orig;
+									}, 1400);
+								}
 							});
 						}
 					});

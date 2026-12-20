@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { STUDIO } from '../data/studio';
 ---
 
 <BaseLayout
@@ -11,21 +10,27 @@ import { STUDIO } from '../data/studio';
 	<section class="section">
 		<div class="container" style="max-width: 680px;">
 			<article class="card">
-				<span class="pill">404 &middot; Not Found</span>
-				<h1 style="margin-top: 14px;">This page doesn’t exist.</h1>
-				<p>
+				<span class="pill pill-accent">404 · Not Found</span>
+				<h1 style="margin-top: 14px;" data-i18n-id="Halaman ini nggak ditemukan.">
+					This page doesn’t exist.
+				</h1>
+				<p
+					data-i18n-id="Link yang kamu buka mungkin sudah dipindahkan. Kembali ke hub RizzDev Studio, cek direktori produk, Brand Kit, atau hubungi kami langsung."
+				>
 					You may have followed an outdated link. Head back to the RizzDev Studio
-					homepage, inspect NEXV CLI &amp; pricing, or reach out directly.
+					homepage, browse our catalog &amp; Brand Kit, or reach out directly.
 				</p>
 				<div class="hero-cta-row" style="margin-bottom: 0;">
-					<a class="btn btn-primary" href="/">Studio Home</a>
-					<a
-						class="btn btn-secondary"
-						href={STUDIO.nexvDocsUrl}
-						target="_blank"
-						rel="noopener noreferrer">NEXV CLI Website</a
-					>
-					<a class="btn btn-ghost" href="/contact">Contact</a>
+					<a class="btn btn-spark" href="/" data-i18n-id="Beranda Studio">
+						Studio Home
+					</a>
+					<a class="btn btn-secondary" href="/#catalog" data-i18n-id="App & Game">
+						Apps &amp; Games
+					</a>
+					<a class="btn btn-secondary" href="/brand">Brand Kit</a>
+					<a class="btn btn-ghost" href="/contact" data-i18n-id="Kontak">
+						Contact
+					</a>
 				</div>
 			</article>
 		</div>

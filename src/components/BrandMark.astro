@@ -1,0 +1,106 @@
+---
+interface Props {
+	variant?: 'icon' | 'lockup' | 'avatar';
+	size?: number;
+}
+
+const { variant = 'lockup', size = 38 } = Astro.props;
+---
+
+{
+	variant === 'avatar' ? (
+		<svg
+			width={size}
+			height={size}
+			viewBox="0 0 512 512"
+			fill="none"
+			aria-hidden="true"
+			class="brand-svg"
+		>
+			<circle cx="256" cy="256" r="256" fill="#0B0F1E" />
+			<circle cx="256" cy="256" r="241" stroke="#5B5CF6" stroke-width="10" />
+			<rect x="135.5" y="104" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="198.5" y="104" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="261.5" y="104" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="135.5" y="167" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="324.5" y="167" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="135.5" y="230" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="198.5" y="230" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="261.5" y="230" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="135.5" y="293" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="261.5" y="293" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="135.5" y="356" width="52" height="52" rx="11" fill="#5B5CF6" />
+			<rect x="324.5" y="356" width="52" height="52" rx="11" fill="#FFB020" />
+		</svg>
+	) : variant === 'icon' ? (
+		<svg
+			width={size}
+			height={size}
+			viewBox="0 0 128 128"
+			fill="none"
+			aria-hidden="true"
+			class="brand-svg"
+		>
+			<rect
+				x="1"
+				y="1"
+				width="126"
+				height="126"
+				rx="28"
+				fill="#151B31"
+				stroke="#2A3358"
+				stroke-width="2"
+			/>
+			<rect x="26" y="16" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="46" y="16" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="66" y="16" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="26" y="36" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="86" y="36" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="26" y="56" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="46" y="56" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="66" y="56" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="26" y="76" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="66" y="76" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="26" y="96" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+			<rect x="86" y="96" width="16" height="16" rx="3.5" fill="#FFB020" />
+		</svg>
+	) : (
+		<span class="brand-lockup">
+			<svg
+				width={size}
+				height={size}
+				viewBox="0 0 128 128"
+				fill="none"
+				aria-hidden="true"
+				class="brand-svg"
+			>
+				<rect
+					x="1"
+					y="1"
+					width="126"
+					height="126"
+					rx="28"
+					fill="#151B31"
+					stroke="#2A3358"
+					stroke-width="2"
+				/>
+				<rect x="26" y="16" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="46" y="16" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="66" y="16" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="26" y="36" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="86" y="36" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="26" y="56" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="46" y="56" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="66" y="56" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="26" y="76" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="66" y="76" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="26" y="96" width="16" height="16" rx="3.5" fill="#5B5CF6" />
+				<rect x="86" y="96" width="16" height="16" rx="3.5" fill="#FFB020" />
+			</svg>
+			<span class="brand-lockup-text">
+				<span class="brand-wordmark">RizzDev</span>
+				<span class="brand-subword">STUDIO</span>
+			</span>
+		</span>
+	)
+}
