@@ -12,6 +12,49 @@ interface Props {
 const { title, description, canonicalPath = '/' } = Astro.props;
 const canonicalUrl = new URL(canonicalPath, STUDIO.domain).toString();
 const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const gaId = import.meta.env.PUBLIC_GA_ID ?? 'G-FB2F7MK359';
+const robots = currentPath === '/404' ? 'noindex, follow' : 'index, follow';
+
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Organization',
+			'@id': `${STUDIO.domain}/#organization`,
+			name: STUDIO.name,
+			url: STUDIO.domain,
+			email: STUDIO.email,
+			logo: `${STUDIO.domain}/brand/logo-primary.svg`,
+			founder: {
+				'@type': 'Person',
+				name: STUDIO.operator,
+			},
+			address: {
+				'@type': 'PostalAddress',
+				addressLocality: 'Jakarta',
+				addressCountry: 'ID',
+			},
+			sameAs: [
+				STUDIO.instagramUrl,
+				STUDIO.githubUrl,
+				STUDIO.playStoreDevUrl,
+				STUDIO.appStoreDevUrl,
+			],
+		},
+		{
+			'@type': 'WebSite',
+			'@id': `${STUDIO.domain}/#website`,
+			url: `${STUDIO.domain}/`,
+			name: STUDIO.name,
+			description: STUDIO.taglineEn,
+			inLanguage: ['en', 'id'],
+			publisher: {
+				'@id': `${STUDIO.domain}/#organization`,
+			},
+		},
+	],
+};
+const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 
 const navItems: Array<{
 	href: string;
@@ -35,9 +78,11 @@ const navItems: Array<{
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="author" content={`${STUDIO.operator} — ${STUDIO.name}`} />
+		<meta name="robots" content={robots} />
 		<meta name="theme-color" content="#0B0F1E" />
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content={STUDIO.name} />
@@ -51,6 +96,22 @@ const navItems: Array<{
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={`${STUDIO.domain}/images/og-studio.png`} />
+
+		<script type="application/ld+json" is:inline set:html={structuredDataJson} />
+
+		<script
+			is:inline
+			async
+			src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+		></script>
+		<script is:inline define:vars={{ gaId }}>
+			window.dataLayer = window.dataLayer || [];
+			window.gtag = function gtag() {
+				window.dataLayer.push(arguments);
+			};
+			window.gtag('js', new Date());
+			window.gtag('config', gaId);
+		</script>
 
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
